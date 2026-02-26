@@ -1,0 +1,62 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% block buy_widget_buy_form %}
+    {% set product = page.product %}
+    {% set customerPriceProposals = product.extensions.fibCustomerPriceProposals ?? null %}
+    {% set productCustomFields = product.customFields ?? {} %}
+    {% set fibPriceProposalEnabled = productCustomFields.fib_price_proposal_enabled|default(false) %}
+    {% set fibPriceProposalModalId = 'fib-price-proposal-modal-' ~ product.id %}
+
+    {% if fibPriceProposalEnabled %}
+        <div class="fib-buy-box-extensions mb-3">
+            <button type="button"
+                    class="btn btn-outline-secondary fib-price-proposal-button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#{{ fibPriceProposalModalId }}">
+                {{ 'fibLiveAuction.priceProposal.cta'|trans|sw_sanitize }}
+            </button>
+
+            {% sw_include '@FibPriceProposal/storefront/component/fib-live-auction/price-proposal-modal.html.twig' with {
+                product: product,
+                context: context,
+                modalId: fibPriceProposalModalId
+            } only %}
+
+            {% if customerPriceProposals and customerPriceProposals.hasProposals %}
+                {% set proposals = customerPriceProposals.proposals %}
+                {% set statusClassMap = {
+                    'new': 'bg-secondary',
+                    'accepted': 'bg-success',
+                    'rejected': 'bg-danger',
+                    'completed': 'bg-success'
+                } %}
+                <div class="fib-price-proposal-history mt-3">
+                    <div class="fw-semibold small">
+                        {{ 'fibLiveAuction.priceProposal.history.title'|trans|sw_sanitize }}
+                    </div>
+                    <p class="text-muted small mb-2">
+                        {{ 'fibLiveAuction.priceProposal.history.intro'|trans({'%count%': proposals|length})|sw_sanitize }}
+                    </p>
+                    <ul class="list-unstyled mb-0 fib-price-proposal-history-list">
+                        {% for proposal in proposals %}
+                            <li class="d-flex justify-content-between align-items-center py-2 border-top{% if loop.first %} border-top-0{% endif %}">
+                                <div class="flex-grow-1">
+                                    <div class="small fw-semibold">{{ proposal.requestedPrice|currency }}</div>
+                                    <div class="text-muted small">
+                                        {{ 'fibLiveAuction.priceProposal.history.createdLabel'|trans|sw_sanitize }}:
+                                        {{ proposal.createdAt|format_datetime(pattern='dd.MM.y HH:mm') }}
+                                    </div>
+                                </div>
+                                <span class="badge {{ statusClassMap[proposal.status]|default('bg-secondary') }} ms-3">
+                                    {{ ('fibLiveAuction.account.priceProposals.status.' ~ proposal.status)|trans|sw_sanitize }}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

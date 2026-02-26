@@ -1,0 +1,664 @@
+{
+  "fib-live-auction": {
+    "product": {
+      "tabTitle": "Live auction",
+      "cardTitle": "Auction preparation",
+      "emptyState": {
+        "title": "Save product first",
+        "description": "Please save the product so that we can create or update the auction configuration."
+      },
+      "fields": {
+        "startPrice": "Starting price",
+        "minIncrement": "Minimum increment",
+        "startsAt": "Auction starts at",
+        "endsAt": "Auction ends at",
+        "salesChannel": "Sales channel",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "active": "Active",
+        "ended": "Ended"
+      },
+      "buttons": {
+        "save": "Save auction",
+        "reset": "Reset changes"
+      },
+      "messages": {
+        "loadError": "The existing auction could not be loaded.",
+        "saveSuccess": "Auction data saved successfully.",
+        "saveError": "Auction data could not be saved. Please check the form."
+      }
+    },
+    "module": {
+      "title": "Live auctions",
+      "description": "Manage running auctions",
+      "navigation": "Live auctions"
+    },
+    "auctionList": {
+      "title": "Live auctions",
+      "cardTitle": "Active auctions",
+      "refresh": "Refresh",
+      "emptyTitle": "No active auctions",
+      "emptyDescription": "Once auctions are scheduled or running they will appear here.",
+      "columns": {
+        "product": "Product",
+        "startsAt": "Starts at",
+        "endsAt": "Ends at",
+        "status": "Status",
+        "currentPrice": "Current price"
+      },
+      "loadError": "Auctions could not be loaded."
+    },
+    "sessionList": {
+      "cardTitle": "Live session moderation",
+      "emptyTitle": "No live sessions",
+      "emptyDescription": "Live sessions will appear here once they are created.",
+      "columns": {
+        "title": "Session",
+        "status": "Status",
+        "startsAt": "Starts at",
+        "endsAt": "Ends at",
+        "currentLot": "Current lot"
+      },
+      "status": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "live": "Live",
+        "finished": "Finished"
+      },
+      "actions": {
+        "details": "Open session",
+        "start": "Start session",
+        "activateNextLot": "Activate next lot",
+        "finish": "Finish session"
+      },
+      "loadError": "Live sessions could not be loaded.",
+      "notifications": {
+        "startSuccess": "Session started.",
+        "activateLotSuccess": "Next lot activated.",
+        "finishSuccess": "Session finished.",
+        "actionError": "Moderation action could not be executed."
+      }
+    },
+    "sessionDetail": {
+      "title": "Live session",
+      "backToList": "Back to list",
+      "save": "Save session",
+      "generalCard": "Session general data",
+      "lotQueueCard": "Lot queue",
+      "lotEmptyTitle": "No lots available",
+      "lotEmptyDescription": "This session has no assigned lots yet.",
+      "notFoundTitle": "Session not found",
+      "notFoundDescription": "The requested live session does not exist.",
+      "fields": {
+        "title": "Title",
+        "streamUrl": "Stream URL",
+        "allowGuestRegistration": "Allow guest registration",
+        "startsAt": "Scheduled start",
+        "endsAt": "Scheduled end",
+        "status": "Status"
+      },
+      "lotColumns": {
+        "position": "Position",
+        "product": "Product",
+        "status": "Lot status",
+        "startsAt": "Lot starts at",
+        "endsAt": "Lot ends at"
+      },
+      "actions": {
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "saveOrder": "Save order"
+      },
+      "notifications": {
+        "loadError": "Session could not be loaded.",
+        "saveSuccess": "Session saved.",
+        "saveError": "Session could not be saved.",
+        "orderSaved": "Lot order saved.",
+        "startSuccess": "Session started.",
+        "activateLotSuccess": "Next lot activated.",
+        "finishSuccess": "Session finished.",
+        "actionError": "Moderation action could not be executed."
+      }
+    },
+    "priceProposal": {
+      "module": {
+        "title": "Price proposals",
+        "description": "Manage incoming price proposals",
+        "navigation": "Price proposals"
+      },
+      "list": {
+        "title": "Price proposals",
+        "cardTitle": "Incoming proposals",
+        "refresh": "Refresh",
+        "emptyTitle": "No price proposals yet",
+        "emptyDescription": "As soon as shoppers submit a proposal it will show up here.",
+        "columns": {
+          "proposalNumber": "No.",
+          "product": "Product",
+          "customer": "Customer",
+          "order": "Order",
+          "requestedPrice": "Requested price",
+          "finalPrice": "Final price",
+          "status": "Status",
+          "createdAt": "Received",
+          "actions": "Actions"
+        },
+        "actions": {
+          "details": "Show details",
+          "accept": "Accept",
+          "reject": "Reject",
+          "quickAccept": "Quick accept (requested price)",
+          "quickReject": "Quick reject"
+        },
+        "detailTitle": "Price proposal details",
+        "detailRequestedPrice": "Requested price",
+        "detailFinalPrice": "Final price",
+        "detailStatus": "Status",
+        "detailCreatedAt": "Received",
+        "detailDecisionAt": "Decision at",
+        "detailCustomerMessage": "Customer message",
+        "detailDecisionMessage": "Decision message",
+        "detailClose": "Close"
+      },
+      "detail": {
+        "title": "Price proposal",
+        "resendMail": "Resend email",
+        "backToList": "Back to list",
+        "notFoundTitle": "Price proposal not found",
+        "notFoundDescription": "The requested price proposal does not exist or has been deleted.",
+        "fields": {
+          "number": "Number",
+          "product": "Product",
+          "customer": "Customer",
+          "email": "Email",
+          "requestedPrice": "Requested price",
+          "finalPrice": "Final price",
+          "status": "Status",
+          "createdAt": "Received",
+          "decisionAt": "Decision at",
+          "customerMessage": "Customer message"
+        }
+      },
+      "modal": {
+        "acceptTitle": "Accept proposal",
+        "rejectTitle": "Reject proposal",
+        "finalPrice": "Final price",
+        "message": "Message to customer",
+        "messagePlaceholder": "Add an optional message…",
+        "cancel": "Cancel",
+        "acceptConfirm": "Accept proposal",
+        "rejectConfirm": "Reject proposal"
+      },
+      "status": {
+        "new": "New",
+        "accepted": "Accepted",
+        "completed": "Completed",
+        "rejected": "Rejected"
+      },
+      "notifications": {
+        "loadError": "Price proposals could not be loaded.",
+        "acceptSuccess": "Proposal accepted.",
+        "rejectSuccess": "Proposal rejected.",
+        "quickAcceptSuccess": "Proposal accepted with the requested price.",
+        "quickRejectSuccess": "Proposal rejected.",
+        "resendSuccess": "Email has been resent.",
+        "resendError": "Email could not be resent.",
+        "decisionError": "Action could not be completed. Please try again."
+      }
+    },
+    "buyback": {
+      "module": {
+        "title": "Buyback requests",
+        "description": "Manage incoming buyback requests",
+        "navigation": "Buyback"
+      },
+      "list": {
+        "title": "Buyback requests",
+        "cardTitle": "Incoming buyback requests",
+        "refresh": "Refresh",
+        "emptyTitle": "No requests",
+        "emptyDescription": "As soon as customers submit a buyback request it will be listed here.",
+        "columns": {
+          "product": "Product",
+          "contact": "Contact",
+          "weight": "Weight",
+          "order": "Order",
+          "condition": "Condition",
+          "calculatedPrice": "Offer",
+          "status": "Status",
+          "createdAt": "Received"
+        },
+        "materialPrice": "Material price",
+        "actions": {
+          "details": "Show details",
+          "accept": "Mark as accepted",
+          "reject": "Mark as rejected",
+          "reset": "Set to \"new\""
+        },
+        "detailTitle": "Request details",
+        "detailProduct": "Product",
+        "detailWeight": "Weight",
+        "detailPurity": "Purity",
+        "detailCondition": "Condition",
+        "detailPrice": "Calculated price",
+        "detailMessage": "Message",
+        "detailPositions": "Positions",
+        "detailShippingLabel": "Shipping label",
+        "saveShippingLabel": "Save shipping label",
+        "detailClose": "Close"
+      },
+      "status": {
+        "new": "New",
+        "label_uploaded": "Shipping label uploaded",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "conditions": {
+        "mint": "Like new",
+        "good": "Good",
+        "used": "Visible wear",
+        "broken": "Damaged",
+        "unknown": "Not specified"
+      },
+      "notifications": {
+        "loadError": "Buyback requests could not be loaded.",
+        "statusUpdated": "Status updated.",
+        "statusError": "Could not update status.",
+        "labelSaved": "Shipping label has been saved.",
+        "labelSaveError": "Shipping label could not be saved."
+      },
+      "variantHistory": {
+        "module": {
+          "title": "Buyback Variant History",
+          "description": "Search historical buyback variants and rates",
+          "navigation": "Buyback History"
+        },
+        "title": "Buyback Variant History",
+        "refresh": "Refresh",
+        "clearFilters": "Reset filters",
+        "emptyTitle": "No variant history",
+        "emptyDescription": "Variant rows will appear here once buyback requests with positions are submitted.",
+        "shopOperator": "Shop operator",
+        "columns": {
+          "quotedAt": "Quoted at",
+          "variant": "Variant",
+          "vendor": "Vendor/Operator",
+          "weight": "Weight",
+          "pricePerGram": "Price per g",
+          "estimatedPrice": "Total price",
+          "rule": "Rule/Formula",
+          "requestStatus": "Request status"
+        },
+        "filters": {
+          "search": "Search",
+          "materialCode": "Material code",
+          "alloyCode": "Alloy code",
+          "conditionCode": "Condition code",
+          "vendor": "Vendor",
+          "dateFrom": "From",
+          "dateTo": "To"
+        },
+        "notifications": {
+          "loadError": "Variant history could not be loaded."
+        }
+      },
+      "variantRule": {
+        "module": {
+          "title": "Buyback Variant Rules",
+          "description": "Configure formulas per variant",
+          "navigation": "Buyback Rules"
+        },
+        "title": "Buyback Variant Rules",
+        "refresh": "Refresh",
+        "clearFilters": "Reset filters",
+        "create": "Create rule",
+        "createTitle": "Create variant rule",
+        "editTitle": "Edit variant rule",
+        "emptyTitle": "No rules available",
+        "emptyDescription": "Create rules to control formulas per material/alloy/condition.",
+        "shopOperator": "Shop operator",
+        "anyWeight": "Any weight",
+        "columns": {
+          "name": "Name",
+          "vendor": "Vendor/Operator",
+          "variant": "Variant",
+          "weightRange": "Weight range",
+          "formulaExpression": "Formula",
+          "priority": "Priority",
+          "active": "Active",
+          "createdAt": "Created at"
+        },
+        "filters": {
+          "materialCode": "Material code",
+          "alloyCode": "Alloy code",
+          "conditionCode": "Condition code",
+          "vendor": "Vendor",
+          "active": "Active state",
+          "allStates": "All"
+        },
+        "fields": {
+          "name": "Name",
+          "vendor": "Vendor",
+          "salesChannel": "Sales channel (optional)",
+          "materialCode": "Material code",
+          "alloyCode": "Alloy code",
+          "conditionCode": "Condition code",
+          "weightMin": "Weight min (g)",
+          "weightMax": "Weight max (g)",
+          "priority": "Priority",
+          "active": "Active",
+          "formulaExpression": "Formula expression"
+        },
+        "activeStates": {
+          "active": "Active",
+          "inactive": "Inactive"
+        },
+        "actions": {
+          "edit": "Edit",
+          "delete": "Delete"
+        },
+        "notifications": {
+          "loadError": "Variant rules could not be loaded.",
+          "createSuccess": "Variant rule has been created.",
+          "saveSuccess": "Variant rule has been saved.",
+          "saveError": "Variant rule could not be saved.",
+          "deleteSuccess": "Variant rule has been deleted.",
+          "deleteError": "Variant rule could not be deleted."
+        }
+      }
+    },
+    "vendor": {
+      "module": {
+        "title": "Vendors",
+        "description": "Manage marketplace vendors",
+        "navigation": "Vendors"
+      },
+      "list": {
+        "title": "Vendors",
+        "refresh": "Refresh",
+        "emptyTitle": "No vendors",
+        "emptyDescription": "Once vendors register they will appear here.",
+        "columns": {
+          "name": "Company name",
+          "code": "Code",
+          "status": "Status",
+          "customer": "Customer account",
+          "feeCommission": "Commission (%)",
+          "orders": "Orders",
+          "createdAt": "Registered at"
+        },
+        "actions": {
+          "details": "Show details"
+        }
+      },
+      "detail": {
+        "title": "Vendor",
+        "backToList": "Back to list",
+        "notFoundTitle": "Vendor not found",
+        "notFoundDescription": "The requested vendor does not exist.",
+        "cardGeneral": "General",
+        "cardCustomer": "Customer account & tax",
+        "cardPayout": "Payout",
+        "cardFees": "Fees",
+        "cardProducts": "Products",
+        "fields": {
+          "name": "Company name",
+          "code": "Vendor code",
+          "status": "Status",
+          "customer": "Customer account",
+          "taxId": "Tax ID",
+          "payoutIban": "IBAN",
+          "payoutBic": "BIC",
+          "feeListing": "Listing fee",
+          "feeCommission": "Commission (%)",
+          "contactEmail": "Contact email",
+          "description": "Description"
+        },
+        "actions": {
+          "activate": "Activate",
+          "suspend": "Suspend",
+          "save": "Save"
+        },
+        "productsEmpty": "No products assigned to this vendor yet.",
+        "productColumns": {
+          "name": "Product name",
+          "productNumber": "Product no.",
+          "active": "Active"
+        }
+      },
+      "status": {
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "notifications": {
+        "loadError": "Vendors could not be loaded.",
+        "saveSuccess": "Vendor saved.",
+        "saveError": "Vendor could not be saved.",
+        "activateSuccess": "Vendor activated.",
+        "suspendSuccess": "Vendor suspended.",
+        "actionError": "Action could not be completed."
+      }
+    },
+    "vendorOrder": {
+      "module": {
+        "title": "Vendor orders",
+        "description": "Manage vendor orders",
+        "navigation": "Vendor orders"
+      },
+      "list": {
+        "title": "Vendor orders",
+        "refresh": "Refresh",
+        "emptyTitle": "No vendor orders",
+        "emptyDescription": "Once orders containing vendor products are placed, vendor orders will appear here.",
+        "columns": {
+          "vendorOrderNumber": "Vendor no.",
+          "vendor": "Vendor",
+          "order": "Order",
+          "status": "Status",
+          "items": "Items",
+          "totalGross": "Gross",
+          "totalFee": "Fee",
+          "payoutAmount": "Payout",
+          "createdAt": "Created at"
+        },
+        "filters": {
+          "status": "Status",
+          "allStatuses": "All statuses"
+        },
+        "actions": {
+          "details": "Show details"
+        }
+      },
+      "detail": {
+        "title": "Vendor order",
+        "backToList": "Back to list",
+        "notFoundTitle": "Vendor order not found",
+        "notFoundDescription": "The requested vendor order does not exist.",
+        "cards": {
+          "summary": "Summary",
+          "lineItems": "Line items",
+          "financials": "Financials",
+          "shipping": "Shipping"
+        },
+        "fields": {
+          "vendorOrderNumber": "Vendor no.",
+          "vendor": "Vendor",
+          "order": "Original order",
+          "orderCustomer": "Customer",
+          "status": "Status",
+          "trackingNumber": "Tracking number",
+          "shippingCarrier": "Shipping carrier",
+          "totalNet": "Net",
+          "totalGross": "Gross",
+          "totalFee": "Fee",
+          "payoutAmount": "Payout"
+        },
+        "lineItemColumns": {
+          "name": "Product",
+          "quantity": "Qty",
+          "unitPrice": "Unit price",
+          "totalPrice": "Total"
+        },
+        "actions": {
+          "startProcessing": "Start processing",
+          "markCompleted": "Mark completed",
+          "cancel": "Cancel",
+          "saveShipping": "Save shipping"
+        },
+        "carriers": {
+          "dhl": "DHL",
+          "dpd": "DPD",
+          "gls": "GLS",
+          "hermes": "Hermes",
+          "ups": "UPS",
+          "other": "Other"
+        }
+      },
+      "status": {
+        "open": "Open",
+        "processing": "Processing",
+        "completed": "Completed",
+        "canceled": "Canceled"
+      },
+      "notifications": {
+        "loadError": "Vendor orders could not be loaded.",
+        "transitionSuccess": "Status updated.",
+        "transitionError": "Status transition failed.",
+        "shippingSaved": "Shipping data saved.",
+        "shippingSaveError": "Could not save shipping data."
+      }
+    },
+    "valuation": {
+      "tabTitle": "Valuation reports",
+      "productCardTitle": "Product valuation reports",
+      "orderCardTitle": "Order valuation reports",
+      "fields": {
+        "replacementValue": "New price / replacement value",
+        "replacementValuePlaceholder": "0.00"
+      },
+      "columns": {
+        "documentNumber": "Document no.",
+        "title": "Title",
+        "replacementValue": "Replacement value",
+        "createdAt": "Created at",
+        "orderLineItem": "Order line item",
+        "quantity": "Quantity",
+        "reports": "Reports"
+      },
+      "actions": {
+        "generateProductReport": "Generate valuation report",
+        "generateAllOrderReports": "Generate all reports for order",
+        "generateLineItemReport": "Generate report for line item",
+        "download": "Download document"
+      },
+      "notifications": {
+        "loadError": "Valuation data could not be loaded.",
+        "generatedProductSuccess": "Valuation report has been generated.",
+        "generatedOrderSuccess": "{count} valuation reports were generated.",
+        "generatedLineItemSuccess": "Valuation report for line item has been generated.",
+        "generateError": "Valuation report could not be generated.",
+        "downloadError": "Document could not be downloaded."
+      },
+      "errors": {
+        "productNotFound": "Product not found.",
+        "orderNotFound": "Order not found.",
+        "orderLineItemNotFound": "Order line item not found.",
+        "orderHasNoProductItems": "Order does not contain product items.",
+        "documentGenerationFailed": "The valuation PDF could not be generated.",
+        "reportNotFound": "Valuation report not found."
+      }
+    },
+    "productVendor": {
+      "tabTitle": "Vendor",
+      "cardTitle": "Vendor assignment",
+      "fields": {
+        "vendor": "Select vendor"
+      },
+      "reviewStatusLabel": "Review status",
+      "reviewMessageLabel": "Message to vendor",
+      "reviewMessagePlaceholder": "Optional message for the vendor …",
+      "reviewStatus": {
+        "pending": "In review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "actions": {
+        "approveProduct": "Approve product",
+        "rejectProduct": "Reject product"
+      },
+      "noVendor": "No vendor assigned.",
+      "messages": {
+        "saveSuccess": "Vendor assignment saved.",
+        "saveError": "Could not save vendor assignment.",
+        "reviewApproved": "Product approved and vendor notified.",
+        "reviewRejected": "Product rejected and vendor notified.",
+        "reviewActionError": "Could not execute review action."
+      }
+    },
+    "ringSize": {
+      "tabTitle": "Ring sizes",
+      "cardTitle": "Configurable ring sizes",
+      "hint": "Maintain the ring size table in the \"Ring size standards\" module. Configure the selectable range per product here.",
+      "fields": {
+        "baseStandard": "Delivered ring size (base)",
+        "rangeDown": "Steps down",
+        "rangeUp": "Steps up",
+        "configurableSizes": "Configurable ring sizes",
+        "preview": "Active sizes"
+      },
+      "actions": {
+        "applyRange": "Apply range to sizes"
+      },
+      "messages": {
+        "loadError": "Could not load ring sizes.",
+        "baseRequired": "Please set the delivered ring size first."
+      }
+    },
+    "ringSizeStandard": {
+      "module": {
+        "title": "Ring size standards",
+        "description": "Manage international ring size table",
+        "navigation": "Ring sizes"
+      },
+      "list": {
+        "title": "Ring size standards"
+      },
+      "detail": {
+        "createTitle": "Create ring size",
+        "editTitle": "Edit ring size",
+        "cardTitle": "Size details"
+      },
+      "fields": {
+        "euSize": "EU size",
+        "usSize": "US size",
+        "ukSize": "UK size",
+        "diameterMm": "Diameter (mm)",
+        "circumferenceMm": "Circumference (mm)",
+        "sortOrder": "Sort order",
+        "active": "Active"
+      },
+      "actions": {
+        "add": "Add size",
+        "edit": "Edit",
+        "save": "Save",
+        "delete": "Delete",
+        "back": "Back"
+      },
+      "values": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "messages": {
+        "loadError": "Could not load ring size standards.",
+        "saveSuccess": "Ring size has been saved.",
+        "saveError": "Could not save ring size.",
+        "deleteSuccess": "Ring size has been deleted.",
+        "deleteError": "Could not delete ring size."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "fib/price-proposal",
+  "description": "Standalone Price Proposal feature extracted from FibLiveAuctionPlatform",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "require": {
+    "shopware/core": "*"
+  },
+  "extra": {
+    "shopware-plugin-class": "Fib\\PriceProposal\\FibPriceProposal",
+    "label": {
+      "de-DE": "Fib Preisvorschlag",
+      "en-GB": "Fib Price Proposal"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Fib\\PriceProposal\\": "src/"
+    }
+  }
+}

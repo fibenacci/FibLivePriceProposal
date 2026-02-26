@@ -1,0 +1,35 @@
+{% block fib_live_price_proposal_modal %}
+    {% set modalId = modalId ?? ('fib-price-proposal-modal-' ~ product.id) %}
+
+    <div class="modal fade fib-price-proposal-modal"
+         id="{{ modalId }}"
+         tabindex="-1"
+         role="dialog"
+         aria-labelledby="{{ modalId }}-label"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title h5 mb-0" id="{{ modalId }}-label">
+                        {{ 'fibLiveAuction.priceProposal.title'|trans|sw_sanitize }}
+                    </h4>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="{{ 'general.close'|trans|striptags }}">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small mb-4">
+                        {{ 'fibLiveAuction.priceProposal.intro'|trans|sw_sanitize }}
+                    </p>
+
+                    {% sw_include '@FibPriceProposal/storefront/component/fib-live-auction/price-proposal-form.html.twig' with {
+                        product: product,
+                        context: context
+                    } only %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

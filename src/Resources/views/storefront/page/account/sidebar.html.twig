@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+
+{% block page_account_sidebar_menu_inner %}
+    {{ parent() }}
+
+    <a href="{{ path('frontend.account.fib.price_proposals') }}"
+       title="{{ 'fibLiveAuction.account.priceProposals.menu'|trans|striptags }}"
+       class="list-group-item list-group-item-action account-aside-item{% if activeRoute starts with('frontend.account.fib.price_proposals') %} is-active{% endif %}"
+       {% if activeRoute starts with('frontend.account.fib.price_proposals') %}aria-current="page"{% endif %}>
+        {{ 'fibLiveAuction.account.priceProposals.menu'|trans|sw_sanitize }}
+    </a>
+{% endblock %}

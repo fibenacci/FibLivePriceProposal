@@ -1,0 +1,4 @@
+<p>Vielen Dank, Ihr Preisvorschlag ist bei uns eingegangen.</p>
+<p><strong>Produkt:</strong> {{ product.translated.name|default(product.name)|default("") }}</p>
+<p><strong>Vorschlag:</strong> {{ priceProposal.requestedPrice|default("") }} {{ salesChannel.currency.isoCode|default("") }}</p>
+<p>Wir pruefen Ihre Anfrage und melden uns zeitnah per E-Mail.</p>

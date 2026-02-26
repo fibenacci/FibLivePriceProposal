@@ -1,0 +1,103 @@
+{% block fib_price_proposal_detail %}
+<sw-page class="fib-price-proposal-detail">
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('fib-live-auction.priceProposal.detail.title') }}
+            <span v-if="proposal">#{{ proposal.proposalNumber }}</span>
+        </h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <sw-button
+            variant="secondary"
+            :is-loading="isResending"
+            :disabled="isLoading || isSaving || !proposal"
+            @click="resendMail"
+        >
+            {{ $tc('fib-live-auction.priceProposal.detail.resendMail') }}
+        </sw-button>
+        <sw-button
+            variant="danger"
+            :disabled="!canDecide || isSaving || isLoading || !proposal"
+            @click="rejectProposal"
+        >
+            {{ $tc('fib-live-auction.priceProposal.list.actions.reject') }}
+        </sw-button>
+        <sw-button
+            variant="primary"
+            :is-loading="isSaving"
+            :disabled="!canDecide || isSaving || isLoading || !proposal"
+            @click="acceptProposal"
+        >
+            {{ $tc('fib-live-auction.priceProposal.list.actions.accept') }}
+        </sw-button>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <sw-card :is-loading="isLoading">
+                <sw-empty-state
+                    v-if="!isLoading && !proposal"
+                    icon="regular-tag"
+                    :title="$tc('fib-live-auction.priceProposal.detail.notFoundTitle')"
+                    :subline="$tc('fib-live-auction.priceProposal.detail.notFoundDescription')"
+                />
+
+                <template v-else-if="proposal">
+                    <dl class="fib-price-proposal-detail__grid">
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.number') }}</dt>
+                        <dd>{{ proposal.proposalNumber }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.product') }}</dt>
+                        <dd>{{ proposal.product?.translated?.name ?? proposal.product?.name ?? proposal.productId }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.customer') }}</dt>
+                        <dd>{{ customerLabel(proposal) }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.email') }}</dt>
+                        <dd>{{ proposal.email }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.requestedPrice') }}</dt>
+                        <dd>{{ formatPrice(proposal.requestedPrice, proposal) }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.finalPrice') }}</dt>
+                        <dd>{{ formatPrice(proposal.finalPrice, proposal) }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.status') }}</dt>
+                        <dd>{{ statusLabel(proposal.status) }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.createdAt') }}</dt>
+                        <dd>{{ formatDate(proposal.createdAt) }}</dd>
+
+                        <dt>{{ $tc('fib-live-auction.priceProposal.detail.fields.decisionAt') }}</dt>
+                        <dd>{{ formatDate(proposal.decisionAt) }}</dd>
+                    </dl>
+
+                    <div v-if="proposal.message" class="fib-price-proposal-detail__message">
+                        <h4>{{ $tc('fib-live-auction.priceProposal.detail.fields.customerMessage') }}</h4>
+                        <p>{{ proposal.message }}</p>
+                    </div>
+
+                    <div class="fib-price-proposal-detail__decision">
+                        <sw-number-field
+                            v-model:value="decisionFinalPrice"
+                            number-type="float"
+                            :step="0.01"
+                            :label="$tc('fib-live-auction.priceProposal.modal.finalPrice')"
+                            :disabled="!canDecide || isSaving"
+                        />
+
+                        <sw-textarea-field
+                            v-model:value="decisionMessage"
+                            :rows="5"
+                            :label="$tc('fib-live-auction.priceProposal.modal.message')"
+                            :placeholder="$tc('fib-live-auction.priceProposal.modal.messagePlaceholder')"
+                            :disabled="!canDecide || isSaving"
+                        />
+                    </div>
+                </template>
+            </sw-card>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

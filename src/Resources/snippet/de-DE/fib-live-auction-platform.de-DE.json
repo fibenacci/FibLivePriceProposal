@@ -1,0 +1,659 @@
+{
+  "fibLiveAuction": {
+    "product": {
+      "liveSession": {
+        "title": "Live-Auktionsankündigung",
+        "registerCta": "Zur Live-Auktion und registrieren"
+      },
+      "box": {
+        "title": "Live-Auktion",
+        "currentBid": "Aktuelles Höchstgebot",
+        "startPrice": "Startpreis",
+        "minIncrement": "Mindesterhöhung",
+        "endsIn": "Endet in",
+        "customerHighest": "Sie führen aktuell.",
+        "customerOutbid": "Sie wurden überboten.",
+        "leadingInfo": "Sie führen bereits. Bitte warten Sie, bis Sie überboten werden, bevor Sie erneut bieten.",
+        "timerDays": "Tage",
+        "timerHours": "Stunden",
+        "timerMinutes": "Minuten",
+        "timerSeconds": "Sekunden",
+        "amountLabel": "Eigenes Gebot",
+        "submit": "Gebot abgeben",
+        "minHint": "Mindestens %amount%.",
+        "loginHint": "Bitte melden Sie sich an, um ein Gebot zu platzieren.",
+        "loginCta": "Zum Login"
+      }
+    },
+    "liveAuction": {
+      "viewerCount": "Registrierte Teilnehmende: %count%",
+      "videoTitle": "Live-Auktion Video",
+      "streamUnavailable": "Für diese Session ist aktuell kein Video-Stream hinterlegt.",
+      "calendar": {
+        "title": "Live-Auktionskalender",
+        "description": "Hier finden Sie angekündigte und laufende Live-Auktionen.",
+        "startsAt": "Start",
+        "participants": "Registrierungen",
+        "currentProduct": "Aktuelles Produkt",
+        "openSession": "Session öffnen",
+        "empty": "Derzeit sind keine Live-Auktionen angekündigt.",
+        "status": {
+          "draft": "Entwurf",
+          "scheduled": "Angekündigt",
+          "live": "Live",
+          "finished": "Beendet"
+        }
+      },
+      "runningLot": "Aktuelles Auktions-Lot",
+      "articleNumber": "Artikelnummer",
+      "articleName": "Artikelname",
+      "currentBid": "Aktuelles Höchstgebot",
+      "nextMinimumBid": "Nächstes Mindestgebot",
+      "highestBidder": "Aktuelle Bieternummer",
+      "noRunningLot": "Aktuell ist noch kein Produkt live geschaltet.",
+      "registrationTitle": "Live-Auktion Registrierung",
+      "participantType": "Teilnehmertyp",
+      "participantCustomer": "Benutzer",
+      "participantVendor": "Vendor",
+      "participantGuest": "Gast",
+      "displayName": "Anzeigename",
+      "email": "E-Mail",
+      "registerAction": "Für Live-Auktion registrieren",
+      "registeredAs": "Sie sind registriert als %bidderNumber%.",
+      "bidTitle": "Live-Gebot",
+      "placeBid": "Gebot jetzt abgeben",
+      "bidHint": "Gebote werden im kurzen Intervall live synchronisiert.",
+      "guestBidInfo": "Gast-Teilnahme ist aktiv. Bieten erfolgt mit Ihrer registrierten Bieternummer.",
+      "registrationRequiredInfo": "Bitte registrieren Sie sich zuerst für diese Live-Auktion.",
+      "waitForLot": "Bitte warten Sie, bis das nächste Produkt freigeschaltet wird.",
+      "moderationTitle": "Auktionsleitung",
+      "moderationHint": "Als Leiter können Sie hier ein vorbereitetes Produkt-Lot live schalten.",
+      "activateLotAction": "Produkt live schalten"
+    },
+    "priceProposal": {
+      "title": "Preisvorschlag senden",
+      "intro": "Nicht im Auktionsmodus? Schlagen Sie uns Ihren Wunschpreis vor – wir melden uns schnellstmöglich.",
+      "discountLineItemLabel": "Preisvorschlag-Rabatt (%number%)",
+      "cta": "Preisvorschlag",
+      "amountLabel": "Ihr Preis",
+      "amountHelp": "Bitte geben Sie einen Bruttopreis inkl. MwSt. an.",
+      "emailLabel": "E-Mail-Adresse",
+      "messageLabel": "Nachricht (optional)",
+      "placeholderMessage": "Optional: Teilen Sie uns zusätzliche Informationen mit.",
+      "submit": "Vorschlag senden",
+      "loggedInHint": "Wir verwenden Ihre hinterlegte Kundenadresse für Rückfragen. Sie können diese hier überschreiben.",
+      "privacyHint": "Mit dem Absenden stimmen Sie zu, dass wir Ihren Vorschlag zur Angebotsabgabe verarbeiten.",
+      "adminNotification": {
+        "submitted": "Neuer Preisvorschlag %proposalNumber% von %email% eingegangen (Preis: %requestedPrice%)."
+      },
+      "live": {
+        "submitSuccess": "Preisvorschlag gesendet. Wir prüfen Ihr Angebot und aktualisieren den Status automatisch.",
+        "pending": "Preisvorschlag eingegangen",
+        "accepted": "Preisvorschlag akzeptiert",
+        "rejected": "Preisvorschlag abgelehnt",
+        "completed": "Preisvorschlag abgeschlossen",
+        "currentOfferLabel": "Aktueller Angebotspreis:",
+        "checkoutCta": "Mit verhandeltem Preis in den Warenkorb"
+      },
+      "history": {
+        "title": "Ihre Preisvorschläge für dieses Produkt",
+        "intro": "Sie haben bereits %count% Preisvorschlag/-vorschläge gesendet.",
+        "statusLabel": "Status",
+        "createdLabel": "Gesendet am",
+        "amountLabel": "Vorgeschlagener Preis",
+        "empty": "Für dieses Produkt liegt noch kein Preisvorschlag von Ihnen vor."
+      }
+    },
+    "buyback": {
+      "title": "Schatz verkaufen",
+      "intro": "Beschreiben Sie kurz Ihr Schmuckstück – wir kalkulieren sofort ein unverbindliches Ankaufangebot auf Basis des aktuellen Materialpreises.",
+      "cta": "Schatz verkaufen",
+      "materialPriceInfo": "Aktueller Ankaufpreis pro Gramm: %price%",
+      "totalPriceLabel": "Erwarteter Gesamtpreis",
+      "contactSection": "Kontaktdaten",
+      "itemSection": "Materialinformationen",
+      "positionsSection": "Positionen für Ihre Ankaufanfrage",
+      "titleLabel": "Bezeichnung des Schmuckstücks",
+      "titlePlaceholder": "z. B. Ring mit Brillantbesatz",
+      "positionTitleLabel": "Bezeichnung",
+      "materialLabel": "Material",
+      "alloyLabel": "Legierung",
+      "positionConditionLabel": "Zustand",
+      "grossWeightLabel": "Bruttogewicht",
+      "nonValuableWeightLabel": "Nicht bewertbares Gewicht",
+      "netWeightLabel": "Netto bewertbares Gewicht",
+      "positionPriceLabel": "Prognose",
+      "addPosition": "Position hinzufügen",
+      "positionsValidationError": "Bitte erfassen Sie mindestens eine vollständige Artikelzeile (Bezeichnung, Material, Legierung, Zustand, Gewicht).",
+      "contactStageHint": "Bitte erfassen Sie zuerst die Artikeldaten. Danach werden die persönlichen Daten freigeschaltet und validiert.",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail-Adresse",
+      "phone": "Telefon (optional)",
+      "weightLabel": "Gewicht (in g)",
+      "weightHelp": "Bitte geben Sie das geschätzte Gewicht in Gramm an.",
+      "purityLabel": "Reinheit (%)",
+      "purityHelp": "Optional: z. B. 58,5 für 585er Gold.",
+      "conditionLabel": "Zustand",
+      "conditionPlaceholder": "Bitte auswählen",
+      "conditions": {
+        "mint": "Wie neu",
+        "good": "Guter Zustand",
+        "used": "Gebrauchsspuren",
+        "broken": "Beschädigt"
+      },
+      "messageLabel": "Nachricht (optional)",
+      "messagePlaceholder": "Haben Sie schon Zertifikate, Bilder oder Besonderheiten? Teilen Sie uns die Details mit.",
+      "submit": "Ankaufanfrage senden",
+      "privacyHint": "Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung des Ankaufangebots.",
+      "variantSection": "Variantenübersicht",
+      "variantEmpty": "Noch keine Positionen mit Gewicht.",
+      "tabLabel": "Ankauf konfigurieren",
+      "addToCart": "Ankauf-Set in den Warenkorb legen",
+      "materials": {
+        "gold": "Gold",
+        "silver": "Silber",
+        "platinum": "Platin",
+        "palladium": "Palladium",
+        "other": "Sonstiges"
+      }
+    },
+    "ringSize": {
+      "selectorLabel": "Wunsch-Ringgröße",
+      "selectorHint": "Sie können eine konfigurierbare Ringgröße für diesen Artikel auswählen."
+    },
+    "account": {
+      "menu": "Meine Gebote",
+      "bids": {
+        "title": "Meine Auktionen",
+        "intro": "Sie haben bisher %count% Gebote abgegeben.",
+        "table": {
+          "product": "Produkt",
+          "productFallback": "Produkt nicht mehr verfügbar",
+          "amount": "Gebot",
+          "status": "Status",
+          "placedAt": "Geboten am",
+          "auctionEnds": "Auktion endet"
+        },
+        "empty": "Sie haben noch an keiner Auktion teilgenommen.",
+        "status": {
+          "leading": "Höchstbietend",
+          "overbid": "Überboten",
+          "won": "Gewonnen",
+          "lost": "Verloren",
+          "pending": "Offen"
+        }
+      },
+      "priceProposals": {
+        "menu": "Meine Preisvorschläge",
+        "title": "Meine Preisvorschläge",
+        "intro": "Sie haben bisher %count% Preisvorschlag/-vorschläge gesendet.",
+        "empty": "Sie haben noch keinen Preisvorschlag eingereicht.",
+        "table": {
+          "product": "Produkt",
+          "productFallback": "Produkt nicht mehr verfügbar",
+          "order": "Bestellung",
+          "requested": "Vorgeschlagener Preis",
+          "status": "Status",
+          "createdAt": "Gesendet am",
+          "decision": "Entscheidung"
+        },
+        "status": {
+          "new": "Offen",
+          "accepted": "Angenommen",
+          "completed": "Abgeschlossen",
+          "rejected": "Abgelehnt"
+        },
+        "decision": {
+          "accepted": "Angenommen für %price%",
+          "rejected": "Leider abgelehnt",
+          "pending": "Noch nicht entschieden"
+        }
+      },
+      "buybackRequests": {
+        "menu": "Meine Ankaufanfragen",
+        "title": "Meine Ankaufanfragen",
+        "intro": "Sie haben bisher %count% Ankaufanfrage(n) gestellt.",
+        "empty": "Sie haben noch keine Ankaufanfrage gestellt.",
+        "downloadLabel": "Versandlabel herunterladen",
+        "noLabel": "Noch kein Versandlabel",
+        "table": {
+          "product": "Produkt",
+          "productFallback": "Produkt nicht mehr verfügbar",
+          "requestTitle": "Bezeichnung",
+          "positions": "%count% Position(en)",
+          "weight": "Gewicht",
+          "estimated": "Prognose",
+          "order": "Ankaufsbestellung",
+          "shippingLabel": "Versandlabel",
+          "status": "Status",
+          "createdAt": "Anfrage am"
+        },
+        "status": {
+          "new": "Neu",
+          "label_uploaded": "Versandlabel hinterlegt",
+          "accepted": "Angenommen",
+          "rejected": "Abgelehnt"
+        }
+      },
+      "vendor": {
+        "menu": "Händlerprofil",
+        "register": {
+          "title": "Händlerregistrierung",
+          "description": "Wählen Sie eine Kundengruppe und füllen Sie das passende Shopware-Standardformular für Ihr Händlerkonto aus.",
+          "badge": "Marketplace Händler",
+          "hint": "Dieses Formular ist für Händler und Wiederverkäufer gedacht, die über den Marketplace verkaufen möchten.",
+          "groupSelection": "Bitte wählen Sie die Kundengruppe für das Händler-Registrierungsformular:",
+          "additionalData": "Händlerangaben",
+          "companyName": "Firmenname",
+          "taxId": "Steuernummer",
+          "contactEmail": "Kontakt E-Mail",
+          "iban": "IBAN",
+          "bic": "BIC",
+          "businessLicense": "Gewerbeschein",
+          "descriptionLabel": "Beschreibung",
+          "termsAccepted": "Ich akzeptiere die Händlerbedingungen",
+          "submit": "Registrierung absenden"
+        },
+        "status": {
+          "title": "Status Ihrer Händlerregistrierung",
+          "companyName": "Firmenname",
+          "code": "Händlercode",
+          "statusLabel": "Status",
+          "pending": "In Prüfung",
+          "active": "Aktiv",
+          "suspended": "Gesperrt",
+          "contactEmail": "Kontakt E-Mail",
+          "registeredAt": "Registriert am"
+        }
+      },
+      "vendorPortal": {
+        "menu": "Vendor Portal",
+        "title": "Vendor Portal",
+        "description": "Pflegen Sie hier Ihr Sortiment und die wichtigsten Produktfelder.",
+        "filter": {
+          "searchLabel": "Suche",
+          "searchPlaceholder": "Name oder Produktnummer",
+          "activeLabel": "Status",
+          "reviewStatusLabel": "Prüfstatus",
+          "all": "Alle",
+          "active": "Nur aktive",
+          "inactive": "Nur inaktive",
+          "reviewPending": "In Prüfung",
+          "reviewApproved": "Freigegeben",
+          "reviewRejected": "Abgelehnt",
+          "apply": "Filter anwenden"
+        },
+        "import": {
+          "label": "Datei-Import",
+          "submit": "Import starten",
+          "hint": "CSV/JSON: productNumber,name,description,stock,priceNet,priceGross,active"
+        },
+        "form": {
+          "productNumber": "Produktnummer",
+          "name": "Name",
+          "description": "Beschreibung",
+          "category": "Kategorie",
+          "categoryPlaceholder": "Bitte Kategorie auswählen",
+          "stock": "Bestand",
+          "priceNet": "Preis Netto",
+          "priceGross": "Preis Brutto",
+          "active": "Nach Freigabe aktiv",
+          "submit": "Produkt speichern",
+          "update": "Produkt aktualisieren",
+          "reset": "Zurücksetzen"
+        },
+        "list": {
+          "title": "Ihre Produkte",
+          "loading": "Produkte werden geladen ...",
+          "empty": "Noch keine Produkte vorhanden.",
+          "columns": {
+            "productNumber": "Produktnummer",
+            "name": "Name",
+            "stock": "Bestand",
+            "net": "Netto",
+            "gross": "Brutto",
+            "active": "Aktiv",
+            "reviewStatus": "Prüfstatus",
+            "actions": "Aktionen"
+          },
+          "values": {
+            "yes": "Ja",
+            "no": "Nein",
+            "edit": "Bearbeiten",
+            "delete": "Löschen"
+          }
+        },
+        "orders": {
+          "title": "Bestellübersicht",
+          "empty": "Noch keine Verkäufe vorhanden.",
+          "productsEmpty": "Keine Artikel",
+          "columns": {
+            "orderNumber": "Bestellnummer",
+            "date": "Datum",
+            "status": "Status",
+            "products": "Verkaufte Artikel",
+            "gross": "Brutto",
+            "fee": "Gebühr",
+            "payout": "Auszahlung"
+          }
+        },
+        "live": {
+          "title": "Live-Auktionen",
+          "description": "Ankündigungen erstellen, Sessions starten und Teilnehmende einladen.",
+          "announcementTitle": "Auktionstitel",
+          "announcementStreamUrl": "Video-Stream URL",
+          "announcementStart": "Startzeit",
+          "announcementEnd": "Endzeit",
+          "announcementAllowGuest": "Gast-Registrierung erlauben",
+          "announcementAuctions": "Auktionsartikel",
+          "announcementInviteEmails": "Einladungs-E-Mails (Komma oder Zeilenumbruch)",
+          "announcementCreate": "Ankündigung erstellen",
+          "sessionsTitle": "Geplante und laufende Sessions",
+          "actions": {
+            "start": "Session starten",
+            "invite": "Einladungen senden",
+            "join": "Session öffnen",
+            "selectLot": "Produkt zum Freischalten auswählen ..."
+          }
+        },
+        "dashboard": {
+          "title": "Dashboard Übersicht",
+          "loading": "Dashboard wird geladen ...",
+          "error": "Dashboard konnte nicht geladen werden.",
+          "empty": "Noch keine Verkäufe vorhanden.",
+          "kpi": {
+            "orders": "Bestellungen",
+            "products": "Produkte",
+            "revenue": "Umsatz",
+            "payout": "Auszahlung"
+          }
+        },
+        "team": {
+          "title": "Team und Rollen",
+          "employeeManagement": "Mitarbeiter",
+          "employeeCreateTitle": "Mitarbeiter anlegen",
+          "roles": "Rollen",
+          "employees": "Mitarbeitende",
+          "roleName": "Rollenname",
+          "roleKey": "Rollenschlüssel",
+          "permissions": "Berechtigungen",
+          "saveRole": "Rolle speichern",
+          "saveEmployee": "Mitarbeitenden speichern",
+          "firstName": "Vorname",
+          "lastName": "Nachname",
+          "email": "E-Mail",
+          "phoneNumber": "Telefon",
+          "sendInvite": "Einladung (Passwort setzen) versenden",
+          "employeeEditHint": "Für bestehende Mitarbeitende können hier Rolle, Anzeigename, Filiale und Status gepflegt werden.",
+          "status": "Status",
+          "actions": "Aktionen",
+          "active": "Aktiv",
+          "inactive": "Inaktiv",
+          "noEmployees": "Noch keine Mitarbeitenden vorhanden.",
+          "customerId": "Kunden-ID",
+          "selectEmployee": "Mitarbeiter auswählen",
+          "selectEmployeePlaceholder": "Bitte Mitarbeiter auswählen",
+          "noEmployeeCandidates": "Keine auswählbaren Mitarbeitenden verfügbar.",
+          "role": "Rolle",
+          "selectRole": "Rolle auswählen",
+          "displayName": "Anzeigename",
+          "branch": "Filiale",
+          "edit": "Bearbeiten",
+          "delete": "Löschen",
+          "reset": "Zurücksetzen"
+        },
+        "pagination": {
+          "prev": "Zurück",
+          "next": "Weiter",
+          "pageInfo": "Seite %current% von %total% (%count% Produkte)"
+        },
+        "messages": {
+          "loadError": "Produkte konnten nicht geladen werden.",
+          "saveError": "Produkt konnte nicht gespeichert werden.",
+          "saveSuccess": "Produkt wurde gespeichert und zur Prüfung eingereicht.",
+          "importSuccess": "Import abgeschlossen.",
+          "importError": "Import konnte nicht verarbeitet werden.",
+          "importQueued": "Import wurde zur Verarbeitung eingeplant.",
+          "importRunning": "Import wird verarbeitet...",
+          "importFailed": "Import ist fehlgeschlagen.",
+          "importSummary": "%success% (neu: %created%, aktualisiert: %updated%, Fehler: %errors%)",
+          "deleteSuccess": "Produkt wurde gelöscht.",
+          "deleteError": "Produkt konnte nicht gelöscht werden.",
+          "confirmDelete": "Produkt wirklich löschen?",
+          "validationRequired": "Bitte füllen Sie alle Pflichtfelder aus.",
+          "validationPrice": "Netto- und Bruttopreis müssen >= 0 sein.",
+          "validationStock": "Bestand muss eine ganze Zahl >= 0 sein.",
+          "categoryLoadError": "Kategorien konnten nicht geladen werden.",
+          "categoryEmpty": "Keine Kategorien verfügbar.",
+          "ordersLoadError": "Bestellungen konnten nicht geladen werden.",
+          "liveLoadError": "Live-Auktionen konnten nicht geladen werden.",
+          "liveCreateSuccess": "Live-Auktion wurde angekündigt.",
+          "liveCreateError": "Live-Auktion konnte nicht angekündigt werden.",
+          "liveStartSuccess": "Session wurde live gestartet.",
+          "liveStartError": "Session konnte nicht gestartet werden.",
+          "liveInviteSuccess": "%count% Einladungen wurden versendet.",
+          "liveInviteError": "Einladungen konnten nicht versendet werden.",
+          "liveActivateLotSuccess": "Produkt wurde live freigeschaltet.",
+          "liveActivateLotError": "Produkt konnte nicht live freigeschaltet werden.",
+          "employeeInviteFailed": "Mitarbeiter wurde angelegt, Einladung konnte aber nicht versendet werden.",
+          "liveValidationRequired": "Bitte alle Pflichtfelder für die Live-Auktion ausfüllen.",
+          "liveNoAuctions": "Bitte mindestens einen Auktionsartikel auswählen."
+        }
+      },
+      "valuationReports": {
+        "menu": "Meine Wertgutachten",
+        "title": "Meine Wertgutachten",
+        "intro": "Sie haben aktuell %count% Wertgutachten zu bestellten Artikeln.",
+        "empty": "Für Ihre Bestellungen liegen aktuell keine Wertgutachten vor.",
+        "table": {
+          "product": "Produkt",
+          "orderNumber": "Bestellung",
+          "replacementValue": "Wiederbeschaffungswert",
+          "createdAt": "Erstellt am",
+          "actions": "Aktionen",
+          "download": "PDF herunterladen"
+        },
+        "filters": {
+          "orderNumber": "Bestellnummer",
+          "dateFrom": "Datum von",
+          "dateTo": "Datum bis",
+          "limit": "Pro Seite",
+          "apply": "Filtern",
+          "reset": "Zurücksetzen"
+        },
+        "pagination": {
+          "ariaLabel": "Seitennavigation Wertgutachten",
+          "previous": "Zurück",
+          "next": "Weiter"
+        }
+      }
+    },
+    "mail": {
+      "liveAuction": {
+        "invitationSubject": "Einladung zur Live-Auktion: %sessionTitle%",
+        "invitationIntro": "Sie wurden zur Live-Auktion eingeladen. Ihr persönlicher Teilnahme-Link:",
+        "invitationLinkLabel": "Jetzt an Live-Auktion teilnehmen",
+        "invitationPlain": "Sie wurden zur Live-Auktion \"%sessionTitle%\" eingeladen. Bieternummer: %bidderNumber%. Link: %url%"
+      },
+      "priceProposal": {
+        "acceptedSubject": "Preisvorschlag akzeptiert",
+        "acceptedBodyIntro": "Ihr Preisvorschlag wurde akzeptiert.",
+        "acceptedBodyLinkLabel": "Zum Checkout mit verhandeltem Preis",
+        "acceptedBodyPlain": "Ihr Preisvorschlag wurde akzeptiert. Bitte folgen Sie diesem Link: %s",
+        "rejectedSubject": "Preisvorschlag abgelehnt",
+        "rejectedDefaultMessage": "Leider können wir Ihren Preisvorschlag nicht annehmen."
+      }
+    },
+    "flash": {
+      "auction": {
+        "invalidInput": "Auktions- oder Betragseingabe fehlt.",
+        "bidSaved": "Gebot wurde gespeichert.",
+        "bidFailed": "Das Gebot konnte nicht verarbeitet werden."
+      },
+      "liveAuction": {
+        "registrationSuccess": "Registrierung erfolgreich. Ihre Bieternummer: %bidderNumber%.",
+        "registrationFailed": "Die Registrierung konnte nicht verarbeitet werden."
+      },
+      "priceProposal": {
+        "submitted": "Preisvorschlag wurde gesendet.",
+        "failed": "Preisvorschlag konnte nicht verarbeitet werden."
+      },
+      "priceProposalCheckout": {
+        "addedToCart": "Verhandelter Preis im Warenkorb. Bitte Abschluss bestätigen.",
+        "redeemFailed": "Das Angebot konnte nicht eingelöst werden."
+      },
+      "buyback": {
+        "submitted": "Ankaufanfrage wurde gesendet.",
+        "failed": "Ankaufanfrage konnte nicht verarbeitet werden.",
+        "addedToCart": "Ankauf-Set wurde in den Warenkorb gelegt."
+      },
+      "vendorRegistration": {
+        "termsRequired": "Bitte akzeptieren Sie die Händlerbedingungen.",
+        "businessLicenseRequired": "Bitte laden Sie einen Gewerbeschein hoch.",
+        "submitted": "Ihre Händlerregistrierung wurde eingereicht und wird geprüft.",
+        "businessLicenseReadFailed": "Gewerbeschein-Datei konnte nicht gelesen werden."
+      },
+      "vendorPortal": {
+        "awaitingActivation": "Das Vendor Portal wird nach Freischaltung Ihres Händlerkontos verfügbar.",
+        "fileReadFailed": "Datei konnte nicht gelesen werden.",
+        "importDataMissing": "Keine Importdaten übergeben.",
+        "importFormatMissing": "Import-Format fehlt (csv|json).",
+        "importJobNotFound": "Import-Job nicht gefunden.",
+        "invalidPayload": "Ungültiges Datenformat."
+      }
+    },
+    "error": {
+      "auction": {
+        "customerRequired": "Bitte melde dich an, um ein Gebot abzugeben.",
+        "notFound": "Die Auktion \"%auctionId%\" wurde nicht gefunden.",
+        "notActive": "Die Auktion \"%auctionId%\" ist nicht aktiv.",
+        "bidTooLow": "Das Gebot für Auktion \"%auctionId%\" muss mindestens %amount% betragen.",
+        "alreadyLeading": "Du führst bereits mit deinem letzten Gebot."
+      },
+      "liveAuction": {
+        "sessionNotFound": "Die Live-Auktions-Session \"%sessionId%\" wurde nicht gefunden.",
+        "registrationRequired": "Bitte zuerst für die Live-Auktion registrieren.",
+        "noRunningLot": "Aktuell ist kein Live-Lot zum Bieten freigegeben.",
+        "participantBlocked": "Ihr Live-Auktionszugang ist derzeit gesperrt.",
+        "guestBidNotAllowed": "Gastkonten können derzeit nicht bieten. Bitte melden Sie sich an.",
+        "participantTypeInvalid": "Der Teilnehmertyp \"%participantType%\" ist ungültig.",
+        "registrationDataMissing": "Für die Registrierung fehlen Pflichtangaben.",
+        "guestRegistrationDisabled": "Gastregistrierungen sind für diese Session deaktiviert.",
+        "vendorProfileRequired": "Für den Vendor-Modus wurde kein aktives Händlerprofil gefunden.",
+        "inviteTokenInvalid": "Der Einladungslink ist ungültig oder abgelaufen.",
+        "announcementTitleRequired": "Bitte einen Titel für die Live-Auktion angeben.",
+        "invalidStartDate": "Die Startzeit ist ungültig.",
+        "invalidEndDate": "Die Endzeit ist ungültig.",
+        "invalidScheduleRange": "Die Endzeit muss nach der Startzeit liegen.",
+        "streamUrlRequired": "Bitte eine gültige Stream-URL für den externen Anbieter angeben.",
+        "invalidStreamUrl": "Die Stream-URL ist ungültig.",
+        "auctionsRequired": "Bitte mindestens einen Auktionsartikel auswählen.",
+        "auctionSelectionInvalid": "Die ausgewählten Auktionsartikel sind nicht gültig oder nicht freigegeben.",
+        "invitationEmailsMissing": "Bitte mindestens eine gültige Einladungs-E-Mail angeben.",
+        "sessionNotOwned": "Diese Session gehört nicht zu Ihrem Vendor-Bereich."
+      },
+      "buyback": {
+        "emailMissing": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+        "invalidWeight": "Das Gewicht muss größer als 0 sein.",
+        "productNotEligible": "Für dieses Produkt ist keine Ankaufsoption verfügbar.",
+        "materialPriceMissing": "Für dieses Produkt ist kein Materialpreis hinterlegt.",
+        "invalidExpression": "Ungültige Formel.",
+        "invalidVariable": "Unzulässige Variable."
+      },
+      "priceProposal": {
+        "productNotEligible": "Für dieses Produkt sind keine Preisvorschläge erlaubt.",
+        "invalidAmount": "Der Preisvorschlag ist ungültig.",
+        "emailMissing": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+        "notFound": "Preisvorschlag \"%id%\" wurde nicht gefunden.",
+        "expired": "Das Angebot ist abgelaufen.",
+        "notAccepted": "Der Preisvorschlag ist nicht akzeptiert.",
+        "alreadyRedeemed": "Dieser Preisvorschlag wurde bereits eingelöst.",
+        "checkoutNotPossible": "Das Angebot konnte aktuell nicht in den Warenkorb gelegt werden."
+      },
+      "vendorRegistration": {
+        "groupRequired": "Bitte wählen Sie eine Kundengruppe für die Händlerregistrierung.",
+        "termsRequired": "Bitte akzeptieren Sie die Händlerbedingungen.",
+        "businessLicenseRequired": "Bitte laden Sie einen Gewerbeschein hoch.",
+        "businessLicenseNotTransferred": "Gewerbeschein-Datei wurde nicht übertragen.",
+        "businessLicenseReadFailed": "Gewerbeschein-Datei konnte nicht gelesen werden.",
+        "customerNotFound": "Kunde wurde nicht gefunden.",
+        "customerAlreadyRegistered": "Dieser Kunde ist bereits als Händler registriert.",
+        "codeGenerationFailed": "Es konnte kein eindeutiger Händlercode erzeugt werden."
+      },
+      "vendorPortal": {
+        "productNotFoundOrNotOwned": "Produkt nicht gefunden oder nicht im Händlerbereich.",
+        "nameRequired": "Das Feld \"Name\" ist erforderlich.",
+        "productNumberRequired": "Das Feld \"Produktnummer\" ist erforderlich.",
+        "taxMissing": "Keine Steuer konfiguriert. Bitte Tax-ID setzen.",
+        "invalidCategoryForSalesChannel": "Die gewählte Kategorie gehört nicht zum aktuellen Sales-Channel.",
+        "invalidPriceRange": "Preise müssen größer oder gleich 0 sein.",
+        "productSaveFailed": "Produkt konnte nicht gespeichert werden.",
+        "vendorAccountMissing": "Kein Händlerkonto gefunden.",
+        "vendorAccountInactive": "Händlerkonto ist nicht aktiv.",
+        "permissionDenied": "Für diese Aktion fehlt die Berechtigung.",
+        "teamRoleMissing": "Rolle wurde nicht gefunden.",
+        "teamRoleProtected": "Diese Rolle kann nicht gelöscht werden.",
+        "teamRoleNameRequired": "Rollenname ist erforderlich.",
+        "teamEmployeeMissing": "Mitarbeitender wurde nicht gefunden.",
+        "teamEmployeeCustomerMissing": "Kunde für Mitarbeitenden wurde nicht gefunden.",
+        "teamEmployeeFieldsRequired": "Für die Mitarbeiterzuordnung sind Kunde und Rolle erforderlich.",
+        "teamEmployeeOwnerAddressMissing": "Vendor-Standardadresse fehlt. Mitarbeiter kann nicht angelegt werden.",
+        "teamEmployeeCustomerCreateFailed": "Mitarbeiterkonto konnte nicht erstellt werden.",
+        "netAndGrossPriceRequired": "Preis Netto und Preis Brutto sind erforderlich.",
+        "stockMustNotBeNegative": "Bestand darf nicht negativ sein.",
+        "invalidPriceValue": "Ungültiger Preiswert.",
+        "import": {
+          "noRecords": "Import enthält keine Datensätze.",
+          "productNumberRequired": "productNumber ist erforderlich.",
+          "rowError": "Zeile %line%: %error%",
+          "unsupportedFormat": "Import-Format \"%format%\" wird nicht unterstützt.",
+          "missingCsvHeader": "CSV-Header \"%header%\" fehlt."
+        }
+      },
+      "vendorFees": {
+        "listing": {
+          "invalidVariable": "Ungültige Variable in Listing-Fee-Expression.",
+          "functionNotAllowed": "Funktionsaufrufe sind in Listing-Fee-Expressions nicht erlaubt."
+        },
+        "sale": {
+          "invalidVariable": "Ungültige Variable in Verkaufsgebühr-Expression.",
+          "functionNotAllowed": "Funktionsaufrufe sind in Verkaufsgebühr-Expressions nicht erlaubt."
+        }
+      },
+      "vendorProductReview": {
+        "productNotFound": "Produkt nicht gefunden.",
+        "productWithoutVendor": "Produkt ist keinem Händler zugeordnet.",
+        "vendorAssignmentMissing": "Händler-Zuordnung fehlt.",
+        "vendorNotFound": "Händler nicht gefunden."
+      },
+      "vendorStatus": {
+        "vendorNotFound": "Händler wurde nicht gefunden.",
+        "transitionNotAllowed": "Der gewünschte Statuswechsel ist nicht erlaubt."
+      },
+      "vendorOrderStatus": {
+        "orderNotFound": "Händlerbestellung wurde nicht gefunden.",
+        "transitionNotAllowed": "Der gewünschte Bestellstatuswechsel ist nicht erlaubt."
+      },
+      "vendorRating": {
+        "customerRequired": "Bitte melden Sie sich an, um eine Händlerbewertung abzugeben.",
+        "vendorNotFound": "Händler wurde nicht gefunden.",
+        "vendorInactive": "Der Händler ist derzeit nicht aktiv.",
+        "ratingInvalid": "Die Bewertung muss zwischen 1 und 5 liegen."
+      }
+    },
+    "valuation": {
+      "errors": {
+        "productNotFound": "Das Produkt wurde nicht gefunden.",
+        "orderNotFound": "Die Bestellung wurde nicht gefunden.",
+        "orderLineItemNotFound": "Die Bestellposition wurde nicht gefunden.",
+        "orderHasNoProductItems": "Die Bestellung enthält keine Produktpositionen.",
+        "documentGenerationFailed": "Das PDF-Wertgutachten konnte nicht erzeugt werden.",
+        "reportNotFound": "Das Wertgutachten wurde nicht gefunden."
+      }
+    }
+  },
+  "checkout": {
+    "fibPriceProposalAuthRequired": "Dieser Preisvorschlag kann nur mit dem zugehörigen Kundenkonto bzw. der zugehörigen E-Mail-Adresse abgeschlossen werden."
+  }
+}

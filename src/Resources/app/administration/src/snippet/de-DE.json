@@ -1,0 +1,664 @@
+{
+  "fib-live-auction": {
+    "product": {
+      "tabTitle": "Live-Auktion",
+      "cardTitle": "Auktionsvorbereitung",
+      "emptyState": {
+        "title": "Produkt zuerst speichern",
+        "description": "Bitte speichern Sie das Produkt, damit die Auktionskonfiguration erstellt oder aktualisiert werden kann."
+      },
+      "fields": {
+        "startPrice": "Startpreis",
+        "minIncrement": "Mindesterhöhung",
+        "startsAt": "Auktionsstart",
+        "endsAt": "Auktionsende",
+        "salesChannel": "Sales-Channel",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "scheduled": "Geplant",
+        "active": "Aktiv",
+        "ended": "Beendet"
+      },
+      "buttons": {
+        "save": "Auktion speichern",
+        "reset": "Eingaben zurücksetzen"
+      },
+      "messages": {
+        "loadError": "Die vorhandene Auktion konnte nicht geladen werden.",
+        "saveSuccess": "Auktionsdaten erfolgreich gespeichert.",
+        "saveError": "Die Auktionsdaten konnten nicht gespeichert werden. Bitte prüfen Sie das Formular."
+      }
+    },
+    "module": {
+      "title": "Live-Auktionen",
+      "description": "Laufende Auktionen verwalten",
+      "navigation": "Live-Auktionen"
+    },
+    "auctionList": {
+      "title": "Live-Auktionen",
+      "cardTitle": "Aktive Auktionen",
+      "refresh": "Aktualisieren",
+      "emptyTitle": "Keine aktiven Auktionen",
+      "emptyDescription": "Sobald Auktionen geplant oder aktiv sind, erscheinen sie hier.",
+      "columns": {
+        "product": "Produkt",
+        "startsAt": "Startet am",
+        "endsAt": "Endet am",
+        "status": "Status",
+        "currentPrice": "Aktueller Preis"
+      },
+      "loadError": "Auktionen konnten nicht geladen werden."
+    },
+    "sessionList": {
+      "cardTitle": "Live-Session Moderation",
+      "emptyTitle": "Keine Live-Sessions",
+      "emptyDescription": "Sobald Live-Sessions angelegt sind, erscheinen sie hier.",
+      "columns": {
+        "title": "Session",
+        "status": "Status",
+        "startsAt": "Start",
+        "endsAt": "Ende",
+        "currentLot": "Aktuelles Lot"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "scheduled": "Geplant",
+        "live": "Live",
+        "finished": "Beendet"
+      },
+      "actions": {
+        "details": "Session öffnen",
+        "start": "Session starten",
+        "activateNextLot": "Nächstes Lot live schalten",
+        "finish": "Session beenden"
+      },
+      "loadError": "Live-Sessions konnten nicht geladen werden.",
+      "notifications": {
+        "startSuccess": "Session wurde gestartet.",
+        "activateLotSuccess": "Nächstes Lot wurde live geschaltet.",
+        "finishSuccess": "Session wurde beendet.",
+        "actionError": "Moderationsaktion konnte nicht ausgeführt werden."
+      }
+    },
+    "sessionDetail": {
+      "title": "Live-Session",
+      "backToList": "Zur Übersicht",
+      "save": "Session speichern",
+      "generalCard": "Allgemeine Session-Daten",
+      "lotQueueCard": "Lot-Queue",
+      "lotEmptyTitle": "Keine Lots vorhanden",
+      "lotEmptyDescription": "Diese Session enthält noch keine zugeordneten Lots.",
+      "notFoundTitle": "Session nicht gefunden",
+      "notFoundDescription": "Die angeforderte Live-Session existiert nicht.",
+      "fields": {
+        "title": "Titel",
+        "streamUrl": "Stream URL",
+        "allowGuestRegistration": "Gastregistrierung erlauben",
+        "startsAt": "Geplanter Start",
+        "endsAt": "Geplantes Ende",
+        "status": "Status"
+      },
+      "lotColumns": {
+        "position": "Position",
+        "product": "Produkt",
+        "status": "Lot-Status",
+        "startsAt": "Lot-Start",
+        "endsAt": "Lot-Ende"
+      },
+      "actions": {
+        "moveUp": "Nach oben",
+        "moveDown": "Nach unten",
+        "saveOrder": "Reihenfolge speichern"
+      },
+      "notifications": {
+        "loadError": "Session konnte nicht geladen werden.",
+        "saveSuccess": "Session wurde gespeichert.",
+        "saveError": "Session konnte nicht gespeichert werden.",
+        "orderSaved": "Lot-Reihenfolge wurde gespeichert.",
+        "startSuccess": "Session wurde gestartet.",
+        "activateLotSuccess": "Nächstes Lot wurde live geschaltet.",
+        "finishSuccess": "Session wurde beendet.",
+        "actionError": "Moderationsaktion konnte nicht ausgeführt werden."
+      }
+    },
+    "priceProposal": {
+      "module": {
+        "title": "Preisvorschläge",
+        "description": "Preisvorschläge verwalten",
+        "navigation": "Preisvorschläge"
+      },
+      "list": {
+        "title": "Preisvorschläge",
+        "cardTitle": "Eingegangene Preisvorschläge",
+        "refresh": "Aktualisieren",
+        "emptyTitle": "Keine Preisvorschläge",
+        "emptyDescription": "Sobald Kund:innen einen Vorschlag senden, erscheint er hier.",
+        "columns": {
+          "proposalNumber": "Nr.",
+          "product": "Produkt",
+          "customer": "Kund:in",
+          "order": "Bestellung",
+          "requestedPrice": "Vorgeschlagener Preis",
+          "finalPrice": "Finaler Preis",
+          "status": "Status",
+          "createdAt": "Eingang",
+          "actions": "Aktionen"
+        },
+        "actions": {
+          "details": "Details anzeigen",
+          "accept": "Annehmen",
+          "reject": "Ablehnen",
+          "quickAccept": "Schnell annehmen (Vorschlagspreis)",
+          "quickReject": "Schnell ablehnen"
+        },
+        "detailTitle": "Preisvorschlag-Details",
+        "detailRequestedPrice": "Vorgeschlagener Preis",
+        "detailFinalPrice": "Finaler Preis",
+        "detailStatus": "Status",
+        "detailCreatedAt": "Eingang",
+        "detailDecisionAt": "Entscheidung am",
+        "detailCustomerMessage": "Nachricht von Kund:in",
+        "detailDecisionMessage": "Entscheidungsnachricht",
+        "detailClose": "Schließen"
+      },
+      "detail": {
+        "title": "Preisvorschlag",
+        "resendMail": "E-Mail erneut senden",
+        "backToList": "Zur Übersicht",
+        "notFoundTitle": "Preisvorschlag nicht gefunden",
+        "notFoundDescription": "Der angeforderte Preisvorschlag existiert nicht oder wurde gelöscht.",
+        "fields": {
+          "number": "Nummer",
+          "product": "Produkt",
+          "customer": "Kund:in",
+          "email": "E-Mail",
+          "requestedPrice": "Vorgeschlagener Preis",
+          "finalPrice": "Finaler Preis",
+          "status": "Status",
+          "createdAt": "Eingang",
+          "decisionAt": "Entscheidung am",
+          "customerMessage": "Nachricht von Kund:in"
+        }
+      },
+      "modal": {
+        "acceptTitle": "Preisvorschlag akzeptieren",
+        "rejectTitle": "Preisvorschlag ablehnen",
+        "finalPrice": "Finaler Preis",
+        "message": "Nachricht an Kund:in",
+        "messagePlaceholder": "Optionale Nachricht hinzufügen …",
+        "cancel": "Abbrechen",
+        "acceptConfirm": "Preisvorschlag akzeptieren",
+        "rejectConfirm": "Preisvorschlag ablehnen"
+      },
+      "status": {
+        "new": "Neu",
+        "accepted": "Akzeptiert",
+        "completed": "Abgeschlossen",
+        "rejected": "Abgelehnt"
+      },
+      "notifications": {
+        "loadError": "Preisvorschläge konnten nicht geladen werden.",
+        "acceptSuccess": "Preisvorschlag wurde akzeptiert.",
+        "rejectSuccess": "Preisvorschlag wurde abgelehnt.",
+        "quickAcceptSuccess": "Preisvorschlag wurde mit dem vorgeschlagenen Preis akzeptiert.",
+        "quickRejectSuccess": "Preisvorschlag wurde abgelehnt.",
+        "resendSuccess": "E-Mail wurde erneut versendet.",
+        "resendError": "E-Mail konnte nicht erneut versendet werden.",
+        "decisionError": "Aktion konnte nicht ausgeführt werden. Bitte erneut versuchen."
+      }
+    },
+    "buyback": {
+      "module": {
+        "title": "Ankaufsgesuche",
+        "description": "Ankaufanfragen verwalten",
+        "navigation": "Ankauf"
+      },
+      "list": {
+        "title": "Ankaufsgesuche",
+        "cardTitle": "Eingegangene Ankaufanfragen",
+        "refresh": "Aktualisieren",
+        "emptyTitle": "Keine Anfragen",
+        "emptyDescription": "Sobald Kund:innen eine Ankaufanfrage senden, erscheint sie hier.",
+        "columns": {
+          "product": "Produkt",
+          "contact": "Kontakt",
+          "weight": "Gewicht",
+          "order": "Bestellung",
+          "condition": "Zustand",
+          "calculatedPrice": "Angebot",
+          "status": "Status",
+          "createdAt": "Eingang"
+        },
+        "materialPrice": "Materialpreis",
+        "actions": {
+          "details": "Details anzeigen",
+          "accept": "Als akzeptiert markieren",
+          "reject": "Als abgelehnt markieren",
+          "reset": "Auf \"Neu\" setzen"
+        },
+        "detailTitle": "Anfrage-Details",
+        "detailProduct": "Produkt",
+        "detailWeight": "Gewicht",
+        "detailPurity": "Reinheit",
+        "detailCondition": "Zustand",
+        "detailPrice": "Berechneter Preis",
+        "detailMessage": "Nachricht",
+        "detailPositions": "Positionen",
+        "detailShippingLabel": "Versandlabel",
+        "saveShippingLabel": "Versandlabel speichern",
+        "detailClose": "Schließen"
+      },
+      "status": {
+        "new": "Neu",
+        "label_uploaded": "Versandlabel hinterlegt",
+        "accepted": "Akzeptiert",
+        "rejected": "Abgelehnt"
+      },
+      "conditions": {
+        "mint": "Wie neu",
+        "good": "Guter Zustand",
+        "used": "Gebrauchsspuren",
+        "broken": "Beschädigt",
+        "unknown": "Keine Angabe"
+      },
+      "notifications": {
+        "loadError": "Anfragen konnten nicht geladen werden.",
+        "statusUpdated": "Status wurde aktualisiert.",
+        "statusError": "Statusänderung fehlgeschlagen.",
+        "labelSaved": "Versandlabel wurde gespeichert.",
+        "labelSaveError": "Versandlabel konnte nicht gespeichert werden."
+      },
+      "variantHistory": {
+        "module": {
+          "title": "Ankauf-Variantenhistorie",
+          "description": "Historische Kurse und Varianten durchsuchen",
+          "navigation": "Ankauf-Historie"
+        },
+        "title": "Ankauf-Variantenhistorie",
+        "refresh": "Aktualisieren",
+        "clearFilters": "Filter zurücksetzen",
+        "emptyTitle": "Keine Variantenhistorie",
+        "emptyDescription": "Sobald Ankaufanfragen mit Positionen eingehen, erscheinen Variantenzeilen hier.",
+        "shopOperator": "Shopbetreiber",
+        "columns": {
+          "quotedAt": "Zeitpunkt",
+          "variant": "Variante",
+          "vendor": "Vendor/Betreiber",
+          "weight": "Gewicht",
+          "pricePerGram": "Preis pro g",
+          "estimatedPrice": "Gesamtpreis",
+          "rule": "Regel/Formel",
+          "requestStatus": "Anfrage-Status"
+        },
+        "filters": {
+          "search": "Suche",
+          "materialCode": "Material-Code",
+          "alloyCode": "Legierungs-Code",
+          "conditionCode": "Zustand-Code",
+          "vendor": "Vendor",
+          "dateFrom": "Von",
+          "dateTo": "Bis"
+        },
+        "notifications": {
+          "loadError": "Variantenhistorie konnte nicht geladen werden."
+        }
+      },
+      "variantRule": {
+        "module": {
+          "title": "Ankauf-Variantenregeln",
+          "description": "Formelregeln pro Variante konfigurieren",
+          "navigation": "Ankauf-Regeln"
+        },
+        "title": "Ankauf-Variantenregeln",
+        "refresh": "Aktualisieren",
+        "clearFilters": "Filter zurücksetzen",
+        "create": "Regel anlegen",
+        "createTitle": "Variantenregel anlegen",
+        "editTitle": "Variantenregel bearbeiten",
+        "emptyTitle": "Keine Regeln vorhanden",
+        "emptyDescription": "Legen Sie Regeln an, um Formeln pro Material/Legierung/Zustand zu steuern.",
+        "shopOperator": "Shopbetreiber",
+        "anyWeight": "Beliebiges Gewicht",
+        "columns": {
+          "name": "Name",
+          "vendor": "Vendor/Betreiber",
+          "variant": "Variante",
+          "weightRange": "Gewichtsbereich",
+          "formulaExpression": "Formel",
+          "priority": "Priorität",
+          "active": "Aktiv",
+          "createdAt": "Erstellt am"
+        },
+        "filters": {
+          "materialCode": "Material-Code",
+          "alloyCode": "Legierungs-Code",
+          "conditionCode": "Zustand-Code",
+          "vendor": "Vendor",
+          "active": "Aktivstatus",
+          "allStates": "Alle"
+        },
+        "fields": {
+          "name": "Name",
+          "vendor": "Vendor",
+          "salesChannel": "Sales-Channel (optional)",
+          "materialCode": "Material-Code",
+          "alloyCode": "Legierungs-Code",
+          "conditionCode": "Zustand-Code",
+          "weightMin": "Gewicht min (g)",
+          "weightMax": "Gewicht max (g)",
+          "priority": "Priorität",
+          "active": "Aktiv",
+          "formulaExpression": "Formel-Ausdruck"
+        },
+        "activeStates": {
+          "active": "Aktiv",
+          "inactive": "Inaktiv"
+        },
+        "actions": {
+          "edit": "Bearbeiten",
+          "delete": "Löschen"
+        },
+        "notifications": {
+          "loadError": "Variantenregeln konnten nicht geladen werden.",
+          "createSuccess": "Variantenregel wurde angelegt.",
+          "saveSuccess": "Variantenregel wurde gespeichert.",
+          "saveError": "Variantenregel konnte nicht gespeichert werden.",
+          "deleteSuccess": "Variantenregel wurde gelöscht.",
+          "deleteError": "Variantenregel konnte nicht gelöscht werden."
+        }
+      }
+    },
+    "vendor": {
+      "module": {
+        "title": "Händler",
+        "description": "Marketplace-Händler verwalten",
+        "navigation": "Händler"
+      },
+      "list": {
+        "title": "Händler",
+        "refresh": "Aktualisieren",
+        "emptyTitle": "Keine Händler",
+        "emptyDescription": "Sobald sich Händler registrieren, erscheinen sie hier.",
+        "columns": {
+          "name": "Firmenname",
+          "code": "Code",
+          "status": "Status",
+          "customer": "Kundenkonto",
+          "feeCommission": "Provision (%)",
+          "orders": "Bestellungen",
+          "createdAt": "Registriert am"
+        },
+        "actions": {
+          "details": "Details anzeigen"
+        }
+      },
+      "detail": {
+        "title": "Händler",
+        "backToList": "Zur Übersicht",
+        "notFoundTitle": "Händler nicht gefunden",
+        "notFoundDescription": "Der angeforderte Händler existiert nicht.",
+        "cardGeneral": "Allgemein",
+        "cardCustomer": "Kundenkonto & Steuer",
+        "cardPayout": "Auszahlung",
+        "cardFees": "Gebühren",
+        "cardProducts": "Produkte",
+        "fields": {
+          "name": "Firmenname",
+          "code": "Händlercode",
+          "status": "Status",
+          "customer": "Kundenkonto",
+          "taxId": "USt-IdNr.",
+          "payoutIban": "IBAN",
+          "payoutBic": "BIC",
+          "feeListing": "Einstellgebühr",
+          "feeCommission": "Provision (%)",
+          "contactEmail": "Kontakt-E-Mail",
+          "description": "Beschreibung"
+        },
+        "actions": {
+          "activate": "Aktivieren",
+          "suspend": "Sperren",
+          "save": "Speichern"
+        },
+        "productsEmpty": "Diesem Händler sind noch keine Produkte zugeordnet.",
+        "productColumns": {
+          "name": "Produktname",
+          "productNumber": "Artikelnr.",
+          "active": "Aktiv"
+        }
+      },
+      "status": {
+        "pending": "Ausstehend",
+        "active": "Aktiv",
+        "suspended": "Gesperrt"
+      },
+      "notifications": {
+        "loadError": "Händler konnten nicht geladen werden.",
+        "saveSuccess": "Händler gespeichert.",
+        "saveError": "Händler konnte nicht gespeichert werden.",
+        "activateSuccess": "Händler wurde aktiviert.",
+        "suspendSuccess": "Händler wurde gesperrt.",
+        "actionError": "Aktion konnte nicht ausgeführt werden."
+      }
+    },
+    "vendorOrder": {
+      "module": {
+        "title": "Händlerbestellungen",
+        "description": "Vendor-Orders verwalten",
+        "navigation": "Händlerbestellungen"
+      },
+      "list": {
+        "title": "Händlerbestellungen",
+        "refresh": "Aktualisieren",
+        "emptyTitle": "Keine Händlerbestellungen",
+        "emptyDescription": "Sobald Bestellungen mit Händlerprodukten eingehen, erscheinen Vendor-Orders hier.",
+        "columns": {
+          "vendorOrderNumber": "Vendor-Nr.",
+          "vendor": "Händler",
+          "order": "Bestellung",
+          "status": "Status",
+          "items": "Positionen",
+          "totalGross": "Brutto",
+          "totalFee": "Gebühr",
+          "payoutAmount": "Auszahlung",
+          "createdAt": "Erstellt am"
+        },
+        "filters": {
+          "status": "Status",
+          "allStatuses": "Alle Status"
+        },
+        "actions": {
+          "details": "Details anzeigen"
+        }
+      },
+      "detail": {
+        "title": "Händlerbestellung",
+        "backToList": "Zur Übersicht",
+        "notFoundTitle": "Händlerbestellung nicht gefunden",
+        "notFoundDescription": "Die angeforderte Vendor-Order existiert nicht.",
+        "cards": {
+          "summary": "Übersicht",
+          "lineItems": "Positionen",
+          "financials": "Finanzen",
+          "shipping": "Versand"
+        },
+        "fields": {
+          "vendorOrderNumber": "Vendor-Nr.",
+          "vendor": "Händler",
+          "order": "Originalbestellung",
+          "orderCustomer": "Kunde",
+          "status": "Status",
+          "trackingNumber": "Sendungsnummer",
+          "shippingCarrier": "Versanddienstleister",
+          "totalNet": "Netto",
+          "totalGross": "Brutto",
+          "totalFee": "Gebühr",
+          "payoutAmount": "Auszahlung"
+        },
+        "lineItemColumns": {
+          "name": "Produkt",
+          "quantity": "Menge",
+          "unitPrice": "Stückpreis",
+          "totalPrice": "Gesamt"
+        },
+        "actions": {
+          "startProcessing": "In Bearbeitung",
+          "markCompleted": "Abschließen",
+          "cancel": "Stornieren",
+          "saveShipping": "Versand speichern"
+        },
+        "carriers": {
+          "dhl": "DHL",
+          "dpd": "DPD",
+          "gls": "GLS",
+          "hermes": "Hermes",
+          "ups": "UPS",
+          "other": "Sonstige"
+        }
+      },
+      "status": {
+        "open": "Offen",
+        "processing": "In Bearbeitung",
+        "completed": "Abgeschlossen",
+        "canceled": "Storniert"
+      },
+      "notifications": {
+        "loadError": "Händlerbestellungen konnten nicht geladen werden.",
+        "transitionSuccess": "Status wurde aktualisiert.",
+        "transitionError": "Statuswechsel fehlgeschlagen.",
+        "shippingSaved": "Versanddaten gespeichert.",
+        "shippingSaveError": "Versanddaten konnten nicht gespeichert werden."
+      }
+    },
+    "valuation": {
+      "tabTitle": "Wertgutachten",
+      "productCardTitle": "Wertgutachten am Artikel",
+      "orderCardTitle": "Wertgutachten zur Bestellung",
+      "fields": {
+        "replacementValue": "Neupreis / Wiederbeschaffungswert",
+        "replacementValuePlaceholder": "0,00"
+      },
+      "columns": {
+        "documentNumber": "Dokument-Nr.",
+        "title": "Titel",
+        "replacementValue": "Wiederbeschaffungswert",
+        "createdAt": "Erstellt am",
+        "orderLineItem": "Bestellposition",
+        "quantity": "Menge",
+        "reports": "Gutachten"
+      },
+      "actions": {
+        "generateProductReport": "Wertgutachten erstellen",
+        "generateAllOrderReports": "Alle Gutachten für Bestellung erstellen",
+        "generateLineItemReport": "Gutachten für Position erstellen",
+        "download": "Dokument herunterladen"
+      },
+      "notifications": {
+        "loadError": "Wertgutachten-Daten konnten nicht geladen werden.",
+        "generatedProductSuccess": "Wertgutachten wurde erstellt.",
+        "generatedOrderSuccess": "{count} Wertgutachten wurden erstellt.",
+        "generatedLineItemSuccess": "Wertgutachten für die Position wurde erstellt.",
+        "generateError": "Wertgutachten konnte nicht erstellt werden.",
+        "downloadError": "Dokument konnte nicht heruntergeladen werden."
+      },
+      "errors": {
+        "productNotFound": "Das Produkt wurde nicht gefunden.",
+        "orderNotFound": "Die Bestellung wurde nicht gefunden.",
+        "orderLineItemNotFound": "Die Bestellposition wurde nicht gefunden.",
+        "orderHasNoProductItems": "Die Bestellung enthält keine Produktpositionen.",
+        "documentGenerationFailed": "Das PDF-Wertgutachten konnte nicht erzeugt werden.",
+        "reportNotFound": "Das Wertgutachten wurde nicht gefunden."
+      }
+    },
+    "productVendor": {
+      "tabTitle": "Händler",
+      "cardTitle": "Händlerzuordnung",
+      "fields": {
+        "vendor": "Händler auswählen"
+      },
+      "reviewStatusLabel": "Prüfstatus",
+      "reviewMessageLabel": "Rückmeldung an Vendor",
+      "reviewMessagePlaceholder": "Optionale Nachricht für den Vendor …",
+      "reviewStatus": {
+        "pending": "In Prüfung",
+        "approved": "Freigegeben",
+        "rejected": "Abgelehnt"
+      },
+      "actions": {
+        "approveProduct": "Produkt freigeben",
+        "rejectProduct": "Produkt ablehnen"
+      },
+      "noVendor": "Kein Händler zugeordnet.",
+      "messages": {
+        "saveSuccess": "Händlerzuordnung gespeichert.",
+        "saveError": "Händlerzuordnung konnte nicht gespeichert werden.",
+        "reviewApproved": "Produkt wurde freigegeben und Vendor informiert.",
+        "reviewRejected": "Produkt wurde abgelehnt und Vendor informiert.",
+        "reviewActionError": "Review-Aktion konnte nicht ausgeführt werden."
+      }
+    },
+    "ringSize": {
+      "tabTitle": "Ringgrößen",
+      "cardTitle": "Konfigurierbare Ringgrößen",
+      "hint": "Die Ringgrößen-Tabelle pflegen Sie im Modul \"Ringgrößen-Standards\". Hier konfigurieren Sie je Produkt die auswählbare Range.",
+      "fields": {
+        "baseStandard": "Ausgelieferte Ringgröße (Basis)",
+        "rangeDown": "Schritte nach unten",
+        "rangeUp": "Schritte nach oben",
+        "configurableSizes": "Konfigurierbare Ringgrößen",
+        "preview": "Aktive Größen"
+      },
+      "actions": {
+        "applyRange": "Range auf Größen anwenden"
+      },
+      "messages": {
+        "loadError": "Ringgrößen konnten nicht geladen werden.",
+        "baseRequired": "Bitte zuerst eine ausgelieferte Ringgröße angeben."
+      }
+    },
+    "ringSizeStandard": {
+      "module": {
+        "title": "Ringgrößen-Standards",
+        "description": "Internationale Ringgrößen verwalten",
+        "navigation": "Ringgrößen"
+      },
+      "list": {
+        "title": "Ringgrößen-Standards"
+      },
+      "detail": {
+        "createTitle": "Ringgröße anlegen",
+        "editTitle": "Ringgröße bearbeiten",
+        "cardTitle": "Größendetails"
+      },
+      "fields": {
+        "euSize": "EU-Größe",
+        "usSize": "US-Größe",
+        "ukSize": "UK-Größe",
+        "diameterMm": "Durchmesser (mm)",
+        "circumferenceMm": "Umfang (mm)",
+        "sortOrder": "Sortierung",
+        "active": "Aktiv"
+      },
+      "actions": {
+        "add": "Neue Größe",
+        "edit": "Bearbeiten",
+        "save": "Speichern",
+        "delete": "Löschen",
+        "back": "Zurück"
+      },
+      "values": {
+        "active": "Aktiv",
+        "inactive": "Inaktiv"
+      },
+      "messages": {
+        "loadError": "Ringgrößen-Standards konnten nicht geladen werden.",
+        "saveSuccess": "Ringgröße wurde gespeichert.",
+        "saveError": "Ringgröße konnte nicht gespeichert werden.",
+        "deleteSuccess": "Ringgröße wurde gelöscht.",
+        "deleteError": "Ringgröße konnte nicht gelöscht werden."
+      }
+    }
+  }
+}

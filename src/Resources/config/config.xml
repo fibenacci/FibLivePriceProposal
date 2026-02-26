@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Preisvorschlag</title>
+        <input-field type="int">
+            <name>priceProposalTokenValidityHours</name>
+            <label>Gueltigkeit Checkout-Link (Stunden)</label>
+            <required>true</required>
+            <defaultValue>48</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>priceProposalApplyAsDiscount</name>
+            <label>Preisvorschlag als Rabattposition im Warenkorb anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>priceProposalSenderName</name>
+            <label>Absendername Preisvorschlag</label>
+            <defaultValue>Preisvorschlag</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>priceProposalSenderEmail</name>
+            <label>Absenderadresse Preisvorschlag</label>
+            <defaultValue>no-reply@example.com</defaultValue>
+        </input-field>
+    </card>
+</config>

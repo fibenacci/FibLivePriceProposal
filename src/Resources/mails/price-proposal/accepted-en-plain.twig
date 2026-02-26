@@ -1,0 +1,4 @@
+Good news: your price proposal has been accepted.
+Product: {{ product.translated.name|default(product.name)|default("") }}
+Accepted price: {{ priceProposal.finalPrice|default(priceProposal.requestedPrice)|default("") }} {{ salesChannel.currency.isoCode|default("") }}
+Proceed to checkout as guest: {{ checkoutUrl|default('') }}

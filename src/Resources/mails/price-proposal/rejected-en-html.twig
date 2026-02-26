@@ -1,0 +1,5 @@
+<p>Your price proposal could not be accepted.</p>
+<p><strong>Product:</strong> {{ product.translated.name|default(product.name)|default("") }}</p>
+{% if priceProposal.decisionMessage|default('') %}
+    <p>{{ priceProposal.decisionMessage }}</p>
+{% endif %}

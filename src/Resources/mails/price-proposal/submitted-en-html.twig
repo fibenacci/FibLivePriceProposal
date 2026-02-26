@@ -1,0 +1,4 @@
+<p>Thank you, we have received your price proposal.</p>
+<p><strong>Product:</strong> {{ product.translated.name|default(product.name)|default("") }}</p>
+<p><strong>Proposal:</strong> {{ priceProposal.requestedPrice|default("") }} {{ salesChannel.currency.isoCode|default("") }}</p>
+<p>We will review your request and get back to you by email.</p>

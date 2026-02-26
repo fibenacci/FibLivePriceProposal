@@ -1,0 +1,97 @@
+{% block fib_live_price_proposal_form %}
+    {% set fibPriceProposalFormOptions = {
+        statusUrlTemplate: path('frontend.fib.price_proposal.status', { token: '__TOKEN__' }),
+        pollInterval: 3000,
+        texts: {
+            pending: 'fibLiveAuction.priceProposal.live.pending'|trans|striptags,
+            accepted: 'fibLiveAuction.priceProposal.live.accepted'|trans|striptags,
+            rejected: 'fibLiveAuction.priceProposal.live.rejected'|trans|striptags,
+            completed: 'fibLiveAuction.priceProposal.live.completed'|trans|striptags,
+            submitSuccess: 'fibLiveAuction.priceProposal.live.submitSuccess'|trans|striptags,
+            checkout: 'fibLiveAuction.priceProposal.live.checkoutCta'|trans|striptags,
+            priceLabel: 'fibLiveAuction.priceProposal.live.currentOfferLabel'|trans|striptags
+        }
+    } %}
+
+    <form action="{{ path('frontend.fib.price_proposal.submit') }}"
+          method="post"
+          class="fib-price-proposal-form"
+          data-fib-price-proposal-form="true"
+          data-fib-price-proposal-form-options='{{ fibPriceProposalFormOptions|json_encode|escape('html_attr') }}'>
+        <input type="hidden" name="productId" value="{{ product.id }}">
+
+        <div class="mb-3">
+            <label class="form-label" for="fib-proposal-amount-{{ product.id }}">
+                {{ 'fibLiveAuction.priceProposal.amountLabel'|trans|sw_sanitize }}
+            </label>
+            <div class="input-group">
+                <input id="fib-proposal-amount-{{ product.id }}"
+                       type="number"
+                       name="amount"
+                       min="0"
+                       step="0.01"
+                       required
+                       class="form-control">
+                <span class="input-group-text">{{ context.currency.isoCode }}</span>
+            </div>
+            <div class="form-text">
+                {{ 'fibLiveAuction.priceProposal.amountHelp'|trans|sw_sanitize }}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="fib-proposal-email-{{ product.id }}">
+                {{ 'fibLiveAuction.priceProposal.emailLabel'|trans|sw_sanitize }}
+            </label>
+            <input id="fib-proposal-email-{{ product.id }}"
+                   type="email"
+                   name="email"
+                   value="{{ context.customer ? context.customer.email|decodeIdnEmail : '' }}"
+                   class="form-control"
+                   required>
+            {% if context.customer %}
+                <div class="form-text">
+                    {{ 'fibLiveAuction.priceProposal.loggedInHint'|trans|sw_sanitize }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="fib-proposal-message-{{ product.id }}">
+                {{ 'fibLiveAuction.priceProposal.messageLabel'|trans|sw_sanitize }}
+            </label>
+            <textarea id="fib-proposal-message-{{ product.id }}"
+                      name="message"
+                      rows="3"
+                      class="form-control"
+                      placeholder="{{ 'fibLiveAuction.priceProposal.placeholderMessage'|trans|striptags }}"></textarea>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">
+                {{ 'fibLiveAuction.priceProposal.submit'|trans|sw_sanitize }}
+            </button>
+        </div>
+
+        <p class="fib-price-proposal-privacy text-muted small mt-2 mb-0">
+            {{ 'fibLiveAuction.priceProposal.privacyHint'|trans|sw_sanitize }}
+        </p>
+
+        <div class="alert alert-info mt-3 d-none"
+             data-fib-price-proposal-live-status
+             role="status"
+             aria-live="polite">
+            <div class="fw-semibold" data-fib-price-proposal-live-status-title></div>
+            <div class="small mt-1" data-fib-price-proposal-live-status-message></div>
+            <div class="small mt-2 d-none" data-fib-price-proposal-live-status-price-row>
+                <span class="text-muted" data-fib-price-proposal-live-status-price-label></span>
+                <strong class="ms-1" data-fib-price-proposal-live-status-price></strong>
+            </div>
+            <a class="btn btn-sm btn-primary mt-2 d-none"
+               data-fib-price-proposal-live-status-checkout
+               href="#">
+                {{ 'fibLiveAuction.priceProposal.live.checkoutCta'|trans|sw_sanitize }}
+            </a>
+        </div>
+    </form>
+{% endblock %}

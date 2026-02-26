@@ -1,0 +1,3 @@
+Ihr Preisvorschlag konnte leider nicht angenommen werden.
+Produkt: {{ product.translated.name|default(product.name)|default("") }}
+{% if priceProposal.decisionMessage|default('') %}Nachricht: {{ priceProposal.decisionMessage }}{% endif %}

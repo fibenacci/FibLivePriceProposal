@@ -1,0 +1,137 @@
+{% block fib_price_proposal_list %}
+<sw-page class="fib-price-proposal-list">
+    <template #smart-bar-header>
+        <h2>{{ $tc('fib-live-auction.priceProposal.list.title') }}</h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <sw-button
+            variant="primary"
+            @click="refreshList"
+            :is-loading="isLoading"
+        >
+            {{ $tc('fib-live-auction.priceProposal.list.refresh') }}
+        </sw-button>
+    </template>
+
+    <template #content>
+        <div class="fib-price-proposal-list__content">
+            <sw-empty-state
+                v-if="!isLoading && total === 0"
+                icon="regular-tag"
+                :title="$tc('fib-live-auction.priceProposal.list.emptyTitle')"
+                :subline="$tc('fib-live-auction.priceProposal.list.emptyDescription')"
+            />
+
+            <template v-else>
+                <sw-data-grid
+                    :data-source="proposals"
+                    :columns="columns"
+                    :is-loading="isLoading"
+                    :full-page="true"
+                    :show-settings="false"
+                    :show-actions="true"
+                    :allow-inline-edit="false"
+                    :sort-by="sortBy"
+                    :sort-direction="sortDirection"
+                    @sort="onSortColumn"
+                >
+                        <template #column-proposalNumber="{ item }">
+                            <router-link
+                                v-if="item.id"
+                                :to="{ name: 'fib.price.proposal.detail', params: { id: item.id } }"
+                            >
+                                {{ item.proposalNumber }}
+                            </router-link>
+                            <span v-else>{{ item.proposalNumber }}</span>
+                        </template>
+
+                        <template #column-product="{ item }">
+                            <router-link
+                                v-if="item.productId"
+                                :to="{ name: 'sw.product.detail.base', params: { id: item.productId } }"
+                            >
+                                {{ item.product?.translated?.name ?? item.product?.name ?? item.productId }}
+                            </router-link>
+                            <span v-else>{{ item.productId }}</span>
+                            <div v-if="item.salesChannel" class="fib-price-proposal-list__sales-channel">
+                                {{ item.salesChannel?.translated?.name ?? item.salesChannel?.name }}
+                            </div>
+                        </template>
+
+                        <template #column-customer="{ item }">
+                            <div class="fib-price-proposal-list__customer">
+                                <strong>{{ customerLabel(item) }}</strong>
+                                <div>{{ item.email }}</div>
+                            </div>
+                        </template>
+
+                        <template #column-order="{ item }">
+                            <router-link
+                                v-if="item.orderId"
+                                :to="{ name: 'sw.order.detail', params: { id: item.orderId } }"
+                            >
+                                {{ item.order?.orderNumber ?? item.orderId }}
+                            </router-link>
+                            <span v-else>—</span>
+                        </template>
+
+                        <template #column-requestedPrice="{ item }">
+                            {{ formatPrice(item.requestedPrice, item) }}
+                        </template>
+
+                        <template #column-finalPrice="{ item }">
+                            <span>{{ formatPrice(item.finalPrice, item) }}</span>
+                            <sw-help-text
+                                v-if="item.decisionMessage"
+                                :text="item.decisionMessage"
+                            />
+                        </template>
+
+                        <template #column-status="{ item }">
+                            <sw-label
+                                appearance="pill"
+                                :variant="statusVariant(item.status)"
+                            >
+                                {{ statusLabel(item.status) }}
+                            </sw-label>
+                        </template>
+
+                        <template #column-createdAt="{ item }">
+                            {{ formatDate(item.createdAt) }}
+                        </template>
+
+                        <template #actions="{ item }">
+                            <sw-context-button>
+                                <sw-context-menu-item
+                                    v-if="canQuickDecide(item)"
+                                    @click="quickAccept(item)"
+                                >
+                                    {{ $tc('fib-live-auction.priceProposal.list.actions.quickAccept') }}
+                                </sw-context-menu-item>
+                                <sw-context-menu-item
+                                    v-if="canQuickDecide(item)"
+                                    @click="quickReject(item)"
+                                >
+                                    {{ $tc('fib-live-auction.priceProposal.list.actions.quickReject') }}
+                                </sw-context-menu-item>
+                                <sw-context-menu-item @click="openDetailPage(item.id)">
+                                    {{ $tc('fib-live-auction.priceProposal.list.actions.details') }}
+                                </sw-context-menu-item>
+                            </sw-context-button>
+                        </template>
+                </sw-data-grid>
+
+                <sw-pagination
+                    v-if="total > limit"
+                    :total="total"
+                    :limit="limit"
+                    :page="page"
+                    @page-change="onPageChange"
+                    @limit-change="onLimitChange"
+                />
+            </template>
+        </div>
+    </template>
+</sw-page>
+{% endblock %}

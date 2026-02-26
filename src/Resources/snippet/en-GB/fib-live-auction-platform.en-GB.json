@@ -1,0 +1,659 @@
+{
+  "fibLiveAuction": {
+    "product": {
+      "liveSession": {
+        "title": "Live auction announcement",
+        "registerCta": "Open live auction and register"
+      },
+      "box": {
+        "title": "Live auction",
+        "currentBid": "Current highest bid",
+        "startPrice": "Opening bid",
+        "minIncrement": "Minimum increment",
+        "endsIn": "Ends in",
+        "customerHighest": "You are currently leading.",
+        "customerOutbid": "You have been outbid.",
+        "leadingInfo": "You are already the highest bidder. Please wait until someone outbids you to place a new bid.",
+        "timerDays": "Days",
+        "timerHours": "Hours",
+        "timerMinutes": "Minutes",
+        "timerSeconds": "Seconds",
+        "amountLabel": "Your bid",
+        "submit": "Place bid",
+        "minHint": "Bid at least %amount%.",
+        "loginHint": "Please log in to place a bid.",
+        "loginCta": "Go to login"
+      }
+    },
+    "liveAuction": {
+      "viewerCount": "Registered participants: %count%",
+      "videoTitle": "Live auction video",
+      "streamUnavailable": "No video stream is configured for this session right now.",
+      "calendar": {
+        "title": "Live auction calendar",
+        "description": "Upcoming and currently running live auctions.",
+        "startsAt": "Starts",
+        "participants": "Registrations",
+        "currentProduct": "Current product",
+        "openSession": "Open session",
+        "empty": "No live auctions are announced right now.",
+        "status": {
+          "draft": "Draft",
+          "scheduled": "Scheduled",
+          "live": "Live",
+          "finished": "Finished"
+        }
+      },
+      "runningLot": "Current lot",
+      "articleNumber": "Article number",
+      "articleName": "Article name",
+      "currentBid": "Current highest bid",
+      "nextMinimumBid": "Next minimum bid",
+      "highestBidder": "Current bidder number",
+      "noRunningLot": "No product is currently live.",
+      "registrationTitle": "Live auction registration",
+      "participantType": "Participant type",
+      "participantCustomer": "User",
+      "participantVendor": "Vendor",
+      "participantGuest": "Guest",
+      "displayName": "Display name",
+      "email": "Email",
+      "registerAction": "Register for live auction",
+      "registeredAs": "You are registered as %bidderNumber%.",
+      "bidTitle": "Live bid",
+      "placeBid": "Place bid now",
+      "bidHint": "Bids are synchronized in short live intervals.",
+      "guestBidInfo": "Guest participation is enabled. Bidding is processed with your registered bidder number.",
+      "registrationRequiredInfo": "Please register for this live auction first.",
+      "waitForLot": "Please wait until the next product goes live.",
+      "moderationTitle": "Auction control",
+      "moderationHint": "As auction leader you can activate prepared product lots here.",
+      "activateLotAction": "Activate lot live"
+    },
+    "priceProposal": {
+      "title": "Send price proposal",
+      "intro": "Not part of the live auction? Submit your desired price and we will get back to you quickly.",
+      "discountLineItemLabel": "Price proposal discount (%number%)",
+      "cta": "Price proposal",
+      "amountLabel": "Your price",
+      "amountHelp": "Please enter the gross price including taxes.",
+      "emailLabel": "Email address",
+      "messageLabel": "Message (optional)",
+      "placeholderMessage": "Optional: share more background or expectations.",
+      "submit": "Send proposal",
+      "loggedInHint": "We use your account email for the reply. You can overwrite it here.",
+      "privacyHint": "By sending the request you allow us to process your information to prepare an offer.",
+      "adminNotification": {
+        "submitted": "New price proposal %proposalNumber% from %email% received (price: %requestedPrice%)."
+      },
+      "live": {
+        "submitSuccess": "Price proposal submitted. We are reviewing it and will update the status automatically.",
+        "pending": "Price proposal received",
+        "accepted": "Price proposal accepted",
+        "rejected": "Price proposal rejected",
+        "completed": "Price proposal completed",
+        "currentOfferLabel": "Current offer price:",
+        "checkoutCta": "Add to cart with negotiated price"
+      },
+      "history": {
+        "title": "Your price proposals for this product",
+        "intro": "You have already submitted %count% proposal(s).",
+        "statusLabel": "Status",
+        "createdLabel": "Submitted on",
+        "amountLabel": "Offered price",
+        "empty": "You have not submitted a proposal for this product yet."
+      }
+    },
+    "buyback": {
+      "title": "Sell your treasure",
+      "intro": "Describe your jewellery briefly – we calculate a non-binding buyback offer based on today’s material price.",
+      "cta": "Buyback request",
+      "materialPriceInfo": "Current buyback price per gram: %price%",
+      "totalPriceLabel": "Estimated total offer",
+      "contactSection": "Contact details",
+      "itemSection": "Material information",
+      "positionsSection": "Positions for your buyback request",
+      "titleLabel": "Jewellery title",
+      "titlePlaceholder": "e.g. ring with diamond setting",
+      "positionTitleLabel": "Title",
+      "materialLabel": "Material",
+      "alloyLabel": "Alloy",
+      "positionConditionLabel": "Condition",
+      "grossWeightLabel": "Gross weight",
+      "nonValuableWeightLabel": "Non-valuable weight",
+      "netWeightLabel": "Net valuable weight",
+      "positionPriceLabel": "Estimate",
+      "addPosition": "Add position",
+      "positionsValidationError": "Please add at least one complete item row (title, material, alloy, condition, weight).",
+      "contactStageHint": "Please enter the item data first. Personal details are shown and validated afterwards.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "weightLabel": "Weight (in g)",
+      "weightHelp": "Please provide the estimated weight in grams.",
+      "purityLabel": "Purity (%)",
+      "purityHelp": "Optional: e.g. 58.5 for 14k gold.",
+      "conditionLabel": "Condition",
+      "conditionPlaceholder": "Please select",
+      "conditions": {
+        "mint": "Like new",
+        "good": "Good",
+        "used": "Visible wear",
+        "broken": "Damaged"
+      },
+      "messageLabel": "Message (optional)",
+      "messagePlaceholder": "Any certificates, pictures or special notes? Share them with us.",
+      "submit": "Send buyback request",
+      "privacyHint": "We only use your information to process this buyback inquiry.",
+      "variantSection": "Variant overview",
+      "variantEmpty": "No weighted positions yet.",
+      "tabLabel": "Configure buyback",
+      "addToCart": "Add buyback set to cart",
+      "materials": {
+        "gold": "Gold",
+        "silver": "Silver",
+        "platinum": "Platinum",
+        "palladium": "Palladium",
+        "other": "Other"
+      }
+    },
+    "ringSize": {
+      "selectorLabel": "Preferred ring size",
+      "selectorHint": "You can select a configurable ring size for this product."
+    },
+    "account": {
+      "menu": "My bids",
+      "bids": {
+        "title": "My auction activity",
+        "intro": "You have placed %count% bids so far.",
+        "table": {
+          "product": "Product",
+          "productFallback": "Product no longer available",
+          "amount": "Bid amount",
+          "status": "Status",
+          "placedAt": "Placed on",
+          "auctionEnds": "Auction ends"
+        },
+        "empty": "You have not joined a live auction yet.",
+        "status": {
+          "leading": "Leading",
+          "overbid": "Outbid",
+          "won": "Won",
+          "lost": "Lost",
+          "pending": "Pending"
+        }
+      },
+      "priceProposals": {
+        "menu": "My price proposals",
+        "title": "My price proposals",
+        "intro": "You have submitted %count% proposal(s).",
+        "empty": "You have not submitted a proposal yet.",
+        "table": {
+          "product": "Product",
+          "productFallback": "Product no longer available",
+          "order": "Order",
+          "requested": "Proposed price",
+          "status": "Status",
+          "createdAt": "Submitted on",
+          "decision": "Decision"
+        },
+        "status": {
+          "new": "Pending",
+          "accepted": "Accepted",
+          "completed": "Completed",
+          "rejected": "Rejected"
+        },
+        "decision": {
+          "accepted": "Accepted for %price%",
+          "rejected": "Unfortunately rejected",
+          "pending": "Not decided yet"
+        }
+      },
+      "buybackRequests": {
+        "menu": "My buyback requests",
+        "title": "My buyback requests",
+        "intro": "You submitted %count% buyback request(s) so far.",
+        "empty": "You have not submitted any buyback request yet.",
+        "downloadLabel": "Download shipping label",
+        "noLabel": "No shipping label yet",
+        "table": {
+          "product": "Product",
+          "productFallback": "Product no longer available",
+          "requestTitle": "Title",
+          "positions": "%count% position(s)",
+          "weight": "Weight",
+          "estimated": "Estimate",
+          "order": "Buyback order",
+          "shippingLabel": "Shipping label",
+          "status": "Status",
+          "createdAt": "Requested at"
+        },
+        "status": {
+          "new": "New",
+          "label_uploaded": "Shipping label uploaded",
+          "accepted": "Accepted",
+          "rejected": "Rejected"
+        }
+      },
+      "vendor": {
+        "menu": "Vendor profile",
+        "register": {
+          "title": "Vendor registration",
+          "description": "Choose a customer group and complete the matching Shopware registration form for your vendor account.",
+          "badge": "Marketplace vendor",
+          "hint": "This form is intended for merchants and retailers who want to sell via the marketplace.",
+          "groupSelection": "Select the customer group for the vendor registration form:",
+          "additionalData": "Vendor details",
+          "companyName": "Company name",
+          "taxId": "Tax ID",
+          "contactEmail": "Contact email",
+          "iban": "IBAN",
+          "bic": "BIC",
+          "businessLicense": "Business license (Gewerbeschein)",
+          "descriptionLabel": "Description",
+          "termsAccepted": "I accept the vendor terms",
+          "submit": "Submit registration"
+        },
+        "status": {
+          "title": "Your vendor registration status",
+          "companyName": "Company name",
+          "code": "Vendor code",
+          "statusLabel": "Status",
+          "pending": "Pending review",
+          "active": "Active",
+          "suspended": "Suspended",
+          "contactEmail": "Contact email",
+          "registeredAt": "Registered at"
+        }
+      },
+      "vendorPortal": {
+        "menu": "Vendor portal",
+        "title": "Vendor portal",
+        "description": "Manage your assortment and core product fields here.",
+        "filter": {
+          "searchLabel": "Search",
+          "searchPlaceholder": "Name or product number",
+          "activeLabel": "Status",
+          "reviewStatusLabel": "Review status",
+          "all": "All",
+          "active": "Active only",
+          "inactive": "Inactive only",
+          "reviewPending": "In review",
+          "reviewApproved": "Approved",
+          "reviewRejected": "Rejected",
+          "apply": "Apply filter"
+        },
+        "import": {
+          "label": "File import",
+          "submit": "Start import",
+          "hint": "CSV/JSON: productNumber,name,description,stock,priceNet,priceGross,active"
+        },
+        "form": {
+          "productNumber": "Product number",
+          "name": "Name",
+          "description": "Description",
+          "category": "Category",
+          "categoryPlaceholder": "Please select a category",
+          "stock": "Stock",
+          "priceNet": "Net price",
+          "priceGross": "Gross price",
+          "active": "Active after approval",
+          "submit": "Save product",
+          "update": "Update product",
+          "reset": "Reset"
+        },
+        "list": {
+          "title": "Your products",
+          "loading": "Loading products ...",
+          "empty": "No products yet.",
+          "columns": {
+            "productNumber": "Product number",
+            "name": "Name",
+            "stock": "Stock",
+            "net": "Net",
+            "gross": "Gross",
+            "active": "Active",
+            "reviewStatus": "Review status",
+            "actions": "Actions"
+          },
+          "values": {
+            "yes": "Yes",
+            "no": "No",
+            "edit": "Edit",
+            "delete": "Delete"
+          }
+        },
+        "orders": {
+          "title": "Order overview",
+          "empty": "No sales yet.",
+          "productsEmpty": "No products",
+          "columns": {
+            "orderNumber": "Order number",
+            "date": "Date",
+            "status": "Status",
+            "products": "Sold products",
+            "gross": "Gross",
+            "fee": "Fee",
+            "payout": "Payout"
+          }
+        },
+        "live": {
+          "title": "Live auctions",
+          "description": "Create announcements, start sessions and invite participants.",
+          "announcementTitle": "Auction title",
+          "announcementStreamUrl": "Video stream URL",
+          "announcementStart": "Start date",
+          "announcementEnd": "End date",
+          "announcementAllowGuest": "Allow guest registrations",
+          "announcementAuctions": "Auction products",
+          "announcementInviteEmails": "Invitation emails (comma or newline separated)",
+          "announcementCreate": "Create announcement",
+          "sessionsTitle": "Planned and running sessions",
+          "actions": {
+            "start": "Start session",
+            "invite": "Send invites",
+            "join": "Open session",
+            "selectLot": "Select product to go live ..."
+          }
+        },
+        "dashboard": {
+          "title": "Dashboard overview",
+          "loading": "Loading dashboard ...",
+          "error": "Dashboard could not be loaded.",
+          "empty": "No sales yet.",
+          "kpi": {
+            "orders": "Orders",
+            "products": "Products",
+            "revenue": "Revenue",
+            "payout": "Payout"
+          }
+        },
+        "team": {
+          "title": "Team and roles",
+          "employeeManagement": "Employees",
+          "employeeCreateTitle": "Create employee",
+          "roles": "Roles",
+          "employees": "Employees",
+          "roleName": "Role name",
+          "roleKey": "Role key",
+          "permissions": "Permissions",
+          "saveRole": "Save role",
+          "saveEmployee": "Save employee",
+          "firstName": "First name",
+          "lastName": "Last name",
+          "email": "Email",
+          "phoneNumber": "Phone",
+          "sendInvite": "Send invitation (set password)",
+          "employeeEditHint": "For existing employees, use this form to update role, display name, branch and status.",
+          "status": "Status",
+          "actions": "Actions",
+          "active": "Active",
+          "inactive": "Inactive",
+          "noEmployees": "No employees yet.",
+          "customerId": "Customer ID",
+          "selectEmployee": "Select employee",
+          "selectEmployeePlaceholder": "Please select an employee",
+          "noEmployeeCandidates": "No selectable employees available.",
+          "role": "Role",
+          "selectRole": "Select role",
+          "displayName": "Display name",
+          "branch": "Branch",
+          "edit": "Edit",
+          "delete": "Delete",
+          "reset": "Reset"
+        },
+        "pagination": {
+          "prev": "Previous",
+          "next": "Next",
+          "pageInfo": "Page %current% of %total% (%count% products)"
+        },
+        "messages": {
+          "loadError": "Products could not be loaded.",
+          "saveError": "Product could not be saved.",
+          "saveSuccess": "Product saved and submitted for review.",
+          "importSuccess": "Import finished.",
+          "importError": "Import could not be processed.",
+          "importQueued": "Import job queued.",
+          "importRunning": "Import is running...",
+          "importFailed": "Import failed.",
+          "importSummary": "%success% (created: %created%, updated: %updated%, errors: %errors%)",
+          "deleteSuccess": "Product deleted.",
+          "deleteError": "Product could not be deleted.",
+          "confirmDelete": "Delete this product?",
+          "validationRequired": "Please fill all required fields.",
+          "validationPrice": "Net and gross price must be >= 0.",
+          "validationStock": "Stock must be an integer >= 0.",
+          "categoryLoadError": "Categories could not be loaded.",
+          "categoryEmpty": "No categories available.",
+          "ordersLoadError": "Orders could not be loaded.",
+          "liveLoadError": "Live auctions could not be loaded.",
+          "liveCreateSuccess": "Live auction announcement created.",
+          "liveCreateError": "Live auction could not be announced.",
+          "liveStartSuccess": "Session has been started live.",
+          "liveStartError": "Session could not be started.",
+          "liveInviteSuccess": "%count% invitations were sent.",
+          "liveInviteError": "Invitations could not be sent.",
+          "liveActivateLotSuccess": "Product has been released live.",
+          "liveActivateLotError": "Product could not be released live.",
+          "employeeInviteFailed": "Employee was created, but the invitation could not be sent.",
+          "liveValidationRequired": "Please fill all required live auction fields.",
+          "liveNoAuctions": "Please select at least one auction product."
+        }
+      },
+      "valuationReports": {
+        "menu": "My valuation reports",
+        "title": "My valuation reports",
+        "intro": "You currently have %count% valuation reports for ordered products.",
+        "empty": "No valuation reports are available for your orders yet.",
+        "table": {
+          "product": "Product",
+          "orderNumber": "Order",
+          "replacementValue": "Replacement value",
+          "createdAt": "Created at",
+          "actions": "Actions",
+          "download": "Download PDF"
+        },
+        "filters": {
+          "orderNumber": "Order number",
+          "dateFrom": "Date from",
+          "dateTo": "Date to",
+          "limit": "Per page",
+          "apply": "Apply filters",
+          "reset": "Reset"
+        },
+        "pagination": {
+          "ariaLabel": "Valuation report pagination",
+          "previous": "Previous",
+          "next": "Next"
+        }
+      }
+    },
+    "mail": {
+      "liveAuction": {
+        "invitationSubject": "Invitation to live auction: %sessionTitle%",
+        "invitationIntro": "You have been invited to a live auction. Your personal access link:",
+        "invitationLinkLabel": "Join live auction now",
+        "invitationPlain": "You have been invited to live auction \"%sessionTitle%\". Bidder number: %bidderNumber%. Link: %url%"
+      },
+      "priceProposal": {
+        "acceptedSubject": "Price proposal accepted",
+        "acceptedBodyIntro": "Your price proposal was accepted.",
+        "acceptedBodyLinkLabel": "Proceed to checkout with negotiated price",
+        "acceptedBodyPlain": "Your price proposal was accepted. Please follow this link: %s",
+        "rejectedSubject": "Price proposal rejected",
+        "rejectedDefaultMessage": "Unfortunately, we cannot accept your price proposal."
+      }
+    },
+    "flash": {
+      "auction": {
+        "invalidInput": "Auction or amount input is missing.",
+        "bidSaved": "Bid has been saved.",
+        "bidFailed": "The bid could not be processed."
+      },
+      "liveAuction": {
+        "registrationSuccess": "Registration successful. Your bidder number: %bidderNumber%.",
+        "registrationFailed": "Registration could not be processed."
+      },
+      "priceProposal": {
+        "submitted": "Price proposal has been sent.",
+        "failed": "Price proposal could not be processed."
+      },
+      "priceProposalCheckout": {
+        "addedToCart": "Negotiated price was added to cart. Please confirm checkout.",
+        "redeemFailed": "The offer could not be redeemed."
+      },
+      "buyback": {
+        "submitted": "Buyback request has been sent.",
+        "failed": "Buyback request could not be processed.",
+        "addedToCart": "Buyback set was added to cart."
+      },
+      "vendorRegistration": {
+        "termsRequired": "Please accept the vendor terms.",
+        "businessLicenseRequired": "Please upload a business license.",
+        "submitted": "Your vendor registration was submitted and is under review.",
+        "businessLicenseReadFailed": "Business license file could not be read."
+      },
+      "vendorPortal": {
+        "awaitingActivation": "The vendor portal will be available after your vendor account is activated.",
+        "fileReadFailed": "File could not be read.",
+        "importDataMissing": "No import data provided.",
+        "importFormatMissing": "Import format is missing (csv|json).",
+        "importJobNotFound": "Import job not found.",
+        "invalidPayload": "Invalid payload format."
+      }
+    },
+    "error": {
+      "auction": {
+        "customerRequired": "Please log in to place a bid.",
+        "notFound": "Auction \"%auctionId%\" was not found.",
+        "notActive": "Auction \"%auctionId%\" is not active.",
+        "bidTooLow": "Bid for auction \"%auctionId%\" must be at least %amount%.",
+        "alreadyLeading": "You are already leading with your last bid."
+      },
+      "liveAuction": {
+        "sessionNotFound": "Live auction session \"%sessionId%\" was not found.",
+        "registrationRequired": "Please register for this live auction first.",
+        "noRunningLot": "There is no active lot available for bidding right now.",
+        "participantBlocked": "Your live auction access is currently blocked.",
+        "guestBidNotAllowed": "Guest accounts cannot place bids right now. Please log in.",
+        "participantTypeInvalid": "The participant type \"%participantType%\" is invalid.",
+        "registrationDataMissing": "Required registration data is missing.",
+        "guestRegistrationDisabled": "Guest registrations are disabled for this session.",
+        "vendorProfileRequired": "No active vendor profile was found for vendor mode.",
+        "inviteTokenInvalid": "The invitation link is invalid or expired.",
+        "announcementTitleRequired": "Please provide a title for the live auction.",
+        "invalidStartDate": "The start date is invalid.",
+        "invalidEndDate": "The end date is invalid.",
+        "invalidScheduleRange": "End date must be after start date.",
+        "streamUrlRequired": "Please provide a valid stream URL for external providers.",
+        "invalidStreamUrl": "The stream URL is invalid.",
+        "auctionsRequired": "Please select at least one auction product.",
+        "auctionSelectionInvalid": "Selected auction products are invalid or not available.",
+        "invitationEmailsMissing": "Please provide at least one valid invitation email.",
+        "sessionNotOwned": "This session is not part of your vendor scope."
+      },
+      "buyback": {
+        "emailMissing": "Please provide a valid email address.",
+        "invalidWeight": "Weight must be greater than 0.",
+        "productNotEligible": "Buyback is not available for this product.",
+        "materialPriceMissing": "No material price is configured for this product.",
+        "invalidExpression": "Invalid formula.",
+        "invalidVariable": "Disallowed variable."
+      },
+      "priceProposal": {
+        "productNotEligible": "Price proposals are not allowed for this product.",
+        "invalidAmount": "The price proposal amount is invalid.",
+        "emailMissing": "Please provide a valid email address.",
+        "notFound": "Price proposal \"%id%\" was not found.",
+        "expired": "The offer has expired.",
+        "notAccepted": "The price proposal is not accepted.",
+        "alreadyRedeemed": "This price proposal has already been redeemed.",
+        "checkoutNotPossible": "The offer could not be added to cart at the moment."
+      },
+      "vendorRegistration": {
+        "groupRequired": "Please select a customer group for vendor registration.",
+        "termsRequired": "Please accept the vendor terms.",
+        "businessLicenseRequired": "Please upload a business license.",
+        "businessLicenseNotTransferred": "Business license file was not transferred.",
+        "businessLicenseReadFailed": "Business license file could not be read.",
+        "customerNotFound": "Customer not found.",
+        "customerAlreadyRegistered": "This customer is already registered as a vendor.",
+        "codeGenerationFailed": "A unique vendor code could not be generated."
+      },
+      "vendorPortal": {
+        "productNotFoundOrNotOwned": "Product not found or not assigned to this vendor.",
+        "nameRequired": "The \"name\" field is required.",
+        "productNumberRequired": "The \"product number\" field is required.",
+        "taxMissing": "No tax configured. Please provide a tax ID.",
+        "invalidCategoryForSalesChannel": "The selected category does not belong to the current sales channel.",
+        "invalidPriceRange": "Prices must be greater than or equal to 0.",
+        "productSaveFailed": "Product could not be saved.",
+        "vendorAccountMissing": "No vendor account found.",
+        "vendorAccountInactive": "Vendor account is not active.",
+        "permissionDenied": "You do not have permission for this action.",
+        "teamRoleMissing": "Role not found.",
+        "teamRoleProtected": "This role cannot be deleted.",
+        "teamRoleNameRequired": "Role name is required.",
+        "teamEmployeeMissing": "Employee not found.",
+        "teamEmployeeCustomerMissing": "Customer for employee was not found.",
+        "teamEmployeeFieldsRequired": "Customer and role are required for employee assignment.",
+        "teamEmployeeOwnerAddressMissing": "Vendor default address is missing. Employee cannot be created.",
+        "teamEmployeeCustomerCreateFailed": "Employee account could not be created.",
+        "netAndGrossPriceRequired": "Net and gross price are required.",
+        "stockMustNotBeNegative": "Stock must not be negative.",
+        "invalidPriceValue": "Invalid price value.",
+        "import": {
+          "noRecords": "Import does not contain any records.",
+          "productNumberRequired": "productNumber is required.",
+          "rowError": "Row %line%: %error%",
+          "unsupportedFormat": "Import format \"%format%\" is not supported.",
+          "missingCsvHeader": "CSV header \"%header%\" is missing."
+        }
+      },
+      "vendorFees": {
+        "listing": {
+          "invalidVariable": "Invalid variable in listing fee expression.",
+          "functionNotAllowed": "Function calls are not allowed in listing fee expressions."
+        },
+        "sale": {
+          "invalidVariable": "Invalid variable in sale fee expression.",
+          "functionNotAllowed": "Function calls are not allowed in sale fee expressions."
+        }
+      },
+      "vendorProductReview": {
+        "productNotFound": "Product not found.",
+        "productWithoutVendor": "Product is not assigned to a vendor.",
+        "vendorAssignmentMissing": "Vendor assignment is missing.",
+        "vendorNotFound": "Vendor not found."
+      },
+      "vendorStatus": {
+        "vendorNotFound": "Vendor was not found.",
+        "transitionNotAllowed": "The requested status transition is not allowed."
+      },
+      "vendorOrderStatus": {
+        "orderNotFound": "Vendor order was not found.",
+        "transitionNotAllowed": "The requested order status transition is not allowed."
+      },
+      "vendorRating": {
+        "customerRequired": "Please sign in to submit a vendor rating.",
+        "vendorNotFound": "Vendor was not found.",
+        "vendorInactive": "The vendor account is currently inactive.",
+        "ratingInvalid": "Rating must be between 1 and 5."
+      }
+    },
+    "valuation": {
+      "errors": {
+        "productNotFound": "Product not found.",
+        "orderNotFound": "Order not found.",
+        "orderLineItemNotFound": "Order line item not found.",
+        "orderHasNoProductItems": "Order does not contain product items.",
+        "documentGenerationFailed": "The valuation PDF could not be generated.",
+        "reportNotFound": "Valuation report not found."
+      }
+    }
+  },
+  "checkout": {
+    "fibPriceProposalAuthRequired": "This price proposal can only be completed with the linked customer account or email address."
+  }
+}

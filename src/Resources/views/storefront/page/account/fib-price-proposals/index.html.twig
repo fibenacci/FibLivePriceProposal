@@ -1,0 +1,109 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account_main_content %}
+    <div class="account-fib-price-proposals">
+        <div class="account-welcome mb-4">
+            <h1>{{ 'fibLiveAuction.account.priceProposals.title'|trans|sw_sanitize }}</h1>
+            <p class="text-muted">
+                {{ 'fibLiveAuction.account.priceProposals.intro'|trans({'%count%': page.total})|sw_sanitize }}
+            </p>
+        </div>
+
+        {% if page.proposals|length > 0 %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                    <tr>
+                        <th scope="col">{{ 'fibLiveAuction.account.priceProposals.table.product'|trans|sw_sanitize }}</th>
+                        <th scope="col">{{ 'fibLiveAuction.account.priceProposals.table.order'|trans|sw_sanitize }}</th>
+                        <th scope="col" class="text-end">{{ 'fibLiveAuction.account.priceProposals.table.requested'|trans|sw_sanitize }}</th>
+                        <th scope="col">{{ 'fibLiveAuction.account.priceProposals.table.status'|trans|sw_sanitize }}</th>
+                        <th scope="col">{{ 'fibLiveAuction.account.priceProposals.table.createdAt'|trans|sw_sanitize }}</th>
+                        <th scope="col">{{ 'fibLiveAuction.account.priceProposals.table.decision'|trans|sw_sanitize }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for proposal in page.proposals %}
+                        {% set product = proposal.product ?? null %}
+                        {% set statusClassMap = {
+                            'new': 'bg-secondary',
+                            'accepted': 'bg-success',
+                            'completed': 'bg-success',
+                            'rejected': 'bg-danger'
+                        } %}
+                        <tr>
+                            <td data-label="{{ 'fibLiveAuction.account.priceProposals.table.product'|trans|striptags }}">
+                                {% if product %}
+                                    <a href="{{ path('frontend.detail.page', { productId: product.id }) }}">
+                                        {{ product.translated.name }}
+                                    </a>
+                                    <div class="text-muted small">
+                                        {{ product.productNumber }}
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted">{{ 'fibLiveAuction.account.priceProposals.table.productFallback'|trans|sw_sanitize }}</span>
+                                {% endif %}
+                                {% if proposal.message %}
+                                    <div class="text-muted small mt-1">
+                                        {{ proposal.message|escape('html')|nl2br }}
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td data-label="{{ 'fibLiveAuction.account.priceProposals.table.order'|trans|striptags }}">
+                                {% if proposal.order %}
+                                    <a href="{{ path('frontend.account.edit-order.page', { orderId: proposal.order.id }) }}">
+                                        {{ proposal.order.orderNumber }}
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end" data-label="{{ 'fibLiveAuction.account.priceProposals.table.requested'|trans|striptags }}">
+                                {{ proposal.requestedPrice|currency }}
+                            </td>
+                            <td data-label="{{ 'fibLiveAuction.account.priceProposals.table.status'|trans|striptags }}">
+                                <span class="badge {{ statusClassMap[proposal.status]|default('bg-secondary') }}">
+                                    {{ ('fibLiveAuction.account.priceProposals.status.' ~ proposal.status)|trans|sw_sanitize }}
+                                </span>
+                            </td>
+                            <td data-label="{{ 'fibLiveAuction.account.priceProposals.table.createdAt'|trans|striptags }}">
+                                {{ proposal.createdAt|format_datetime(pattern='dd.MM.y HH:mm') }}
+                            </td>
+                            <td data-label="{{ 'fibLiveAuction.account.priceProposals.table.decision'|trans|striptags }}">
+                                {% if proposal.status in ['accepted', 'completed'] %}
+                                    <div>
+                                        {{ 'fibLiveAuction.account.priceProposals.decision.accepted'|trans({'%price%': proposal.finalPrice ? proposal.finalPrice|currency : proposal.requestedPrice|currency})|sw_sanitize }}
+                                    </div>
+                                    {% if proposal.decisionAt %}
+                                        <div class="text-muted small">
+                                            {{ proposal.decisionAt|format_datetime(pattern='dd.MM.y HH:mm') }}
+                                        </div>
+                                    {% endif %}
+                                {% elseif proposal.status == 'rejected' %}
+                                    <div>
+                                        {{ 'fibLiveAuction.account.priceProposals.decision.rejected'|trans|sw_sanitize }}
+                                    </div>
+                                    {% if proposal.decisionMessage %}
+                                        <div class="text-muted small">
+                                            {{ proposal.decisionMessage|escape('html')|nl2br }}
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">
+                                        {{ 'fibLiveAuction.account.priceProposals.decision.pending'|trans|sw_sanitize }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+                type: 'info',
+                content: 'fibLiveAuction.account.priceProposals.empty'|trans|sw_sanitize
+            } %}
+        {% endif %}
+    </div>
+{% endblock %}

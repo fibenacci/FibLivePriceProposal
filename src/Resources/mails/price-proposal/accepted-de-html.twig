@@ -1,0 +1,4 @@
+<p>Gute Nachrichten: Ihr Preisvorschlag wurde akzeptiert.</p>
+<p><strong>Produkt:</strong> {{ product.translated.name|default(product.name)|default("") }}</p>
+<p><strong>Akzeptierter Preis:</strong> {{ priceProposal.finalPrice|default(priceProposal.requestedPrice)|default("") }} {{ salesChannel.currency.isoCode|default("") }}</p>
+<p><a href="{{ checkoutUrl|default('') }}">Jetzt als Gast zur Kasse</a></p>

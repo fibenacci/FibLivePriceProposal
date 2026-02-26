@@ -1,0 +1,4 @@
+<p>Good news: your price proposal has been accepted.</p>
+<p><strong>Product:</strong> {{ product.translated.name|default(product.name)|default("") }}</p>
+<p><strong>Accepted price:</strong> {{ priceProposal.finalPrice|default(priceProposal.requestedPrice)|default("") }} {{ salesChannel.currency.isoCode|default("") }}</p>
+<p><a href="{{ checkoutUrl|default('') }}">Proceed to checkout as guest</a></p>
