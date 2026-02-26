@@ -4,6 +4,7 @@ namespace Fib\PriceProposal\Subscriber;
 
 use Fib\PriceProposal\Core\Content\PriceProposal\PriceProposalEntity;
 use Fib\PriceProposal\Core\PriceProposal\PriceProposalStatus;
+use Shopware\Core\Checkout\Cart\Event\AfterLineItemAddedEvent;
 use Shopware\Core\Checkout\Cart\Event\BeforeLineItemAddedEvent;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Cart\Price\Struct\QuantityPriceDefinition;
@@ -16,7 +17,6 @@ use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Shopware\Core\Framework\Struct\ArrayStruct;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -36,6 +36,7 @@ class PriceProposalCartSubscriber implements EventSubscriberInterface
     {
         return [
             BeforeLineItemAddedEvent::class => 'onBeforeLineItemAdded',
+            AfterLineItemAddedEvent::class => 'onAfterLineItemAdded',
         ];
     }
 
@@ -52,21 +53,24 @@ class PriceProposalCartSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $customerId = $salesChannelContext->getCustomerId();
         $productId = $lineItem->getReferencedId();
-
-        if (empty($customerId) || empty($productId)) {
+        if (empty($productId)) {
             return;
         }
 
-        $proposal = $this->findLatestAcceptedProposal(
-            $customerId,
+        $proposalToken = $lineItem->getPayload()['priceProposalToken'];
+        if (empty($proposalToken)) {
+            return;
+        }
+
+        $proposal = $this->findAcceptedProposalByToken(
+            $proposalToken,
             $productId,
             $salesChannelContext->getSalesChannelId(),
             $salesChannelContext->getContext()
         );
 
-        if ($proposal === null) {
+        if (empty($proposal)) {
             return;
         }
 
@@ -87,6 +91,36 @@ class PriceProposalCartSubscriber implements EventSubscriberInterface
         $salesChannelContext->setPermissions($permissions);
     }
 
+    public function onAfterLineItemAdded(AfterLineItemAddedEvent $event): void
+    {
+        $proposalIds = [];
+
+        foreach ($event->getLineItems() as $lineItem) {
+            $proposalId = $lineItem->getPayload()['priceProposalId'];
+            if (empty($proposalId)) {
+                continue;
+            }
+
+            $proposalIds[$proposalId] = $proposalId;
+        }
+
+        if ($proposalIds === []) {
+            return;
+        }
+
+        $updates = [];
+        $redeemedAt = new \DateTimeImmutable();
+
+        foreach ($proposalIds as $proposalId) {
+            $updates[] = [
+                'id' => $proposalId,
+                'redeemedAt' => $redeemedAt,
+            ];
+        }
+
+        $this->priceProposalRepository->update($updates, $event->getContext());
+    }
+
     private function buildTaxRules(string $productId, Context $context): TaxRuleCollection
     {
         $criteria = (new Criteria([$productId]))->addAssociation('tax');
@@ -100,38 +134,38 @@ class PriceProposalCartSubscriber implements EventSubscriberInterface
         return new TaxRuleCollection([new TaxRule($taxRate, 100)]);
     }
 
-    private function findLatestAcceptedProposal(
-        string $customerId,
+    private function findAcceptedProposalByToken(
+        string $token,
         string $productId,
         string $salesChannelId,
         Context $context
     ): ?PriceProposalEntity {
-        $now = new \DateTimeImmutable();
         $criteria = (new Criteria())
-            ->addFilter(new EqualsFilter('customerId', $customerId))
+            ->addFilter(new EqualsFilter('token', $token))
             ->addFilter(new EqualsFilter('productId', $productId))
             ->addFilter(new EqualsFilter('salesChannelId', $salesChannelId))
-            ->addFilter(new EqualsFilter('status', PriceProposalStatus::ACCEPTED))
-            ->addFilter(new EqualsFilter('redeemedAt', null))
-            ->addSorting(new FieldSorting('decisionAt', FieldSorting::DESCENDING))
-            ->addSorting(new FieldSorting('createdAt', FieldSorting::DESCENDING))
-            ->setLimit(5);
+            ->setLimit(1);
 
-        $proposals = $this->priceProposalRepository->search($criteria, $context)->getEntities();
-        foreach ($proposals as $proposal) {
-            if (!$proposal instanceof PriceProposalEntity) {
-                continue;
-            }
-
-            $expiresAt = $proposal->getTokenExpiresAt();
-            if ($expiresAt !== null && $expiresAt < $now) {
-                continue;
-            }
-
-            return $proposal;
+        /** @var PriceProposalEntity|null $proposal */
+        $proposal = $this->priceProposalRepository->search($criteria, $context)->first();
+        if (!$proposal instanceof PriceProposalEntity) {
+            return null;
         }
 
-        return null;
+        if ($proposal->getStatus() !== PriceProposalStatus::ACCEPTED) {
+            return null;
+        }
+
+        if ($proposal->getRedeemedAt() instanceof \DateTimeInterface) {
+            return null;
+        }
+
+        $expiresAt = $proposal->getTokenExpiresAt();
+        if ($expiresAt instanceof \DateTimeInterface && $expiresAt < new \DateTimeImmutable()) {
+            return null;
+        }
+
+        return $proposal;
     }
 
     private function applyAsDiscount(string $salesChannelId): bool

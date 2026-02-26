@@ -167,6 +167,14 @@
         "title": "Price proposal",
         "resendMail": "Resend email",
         "backToList": "Back to list",
+        "checkoutTarget": {
+          "label": "Redirect customer to",
+          "help": "Choose whether the accepted proposal should lead to the cart page or directly to checkout when redeemed.",
+          "options": {
+            "checkout": "Checkout",
+            "cart": "Cart"
+          }
+        },
         "notFoundTitle": "Price proposal not found",
         "notFoundDescription": "The requested price proposal does not exist or has been deleted.",
         "fields": {

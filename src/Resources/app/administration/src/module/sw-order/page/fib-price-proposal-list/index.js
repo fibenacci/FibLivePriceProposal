@@ -219,6 +219,7 @@ Component.register('fib-price-proposal-list', {
 
             return this.fibPriceProposalDecisionService.accept(item.id, {
                 finalPrice: item.requestedPrice,
+                checkoutTarget: 'checkout',
             }).then(() => {
                 this.createNotificationSuccess({
                     message: this.$tc('fib-live-auction.priceProposal.notifications.quickAcceptSuccess'),

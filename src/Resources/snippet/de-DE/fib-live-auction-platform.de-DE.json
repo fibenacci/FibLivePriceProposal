@@ -96,7 +96,9 @@
         "rejected": "Preisvorschlag abgelehnt",
         "completed": "Preisvorschlag abgeschlossen",
         "currentOfferLabel": "Aktueller Angebotspreis:",
-        "checkoutCta": "Mit verhandeltem Preis in den Warenkorb"
+        "checkoutCta": "Akzeptiertes Angebot einlösen",
+        "checkoutCtaCart": "Mit verhandeltem Preis in den Warenkorb",
+        "checkoutCtaCheckout": "Mit verhandeltem Preis zur Kasse"
       },
       "history": {
         "title": "Ihre Preisvorschläge für dieses Produkt",

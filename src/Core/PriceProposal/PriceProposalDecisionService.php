@@ -33,6 +33,7 @@ class PriceProposalDecisionService
         string $proposalId,
         ?string $finalPrice,
         ?string $message,
+        ?string $checkoutTarget,
         Context $context
     ): void {
         $proposal = $this->getProposal($proposalId, $context);
@@ -48,6 +49,7 @@ class PriceProposalDecisionService
             'decisionMessage' => $message,
             'decisionAt' => $decisionTime,
             'tokenExpiresAt' => $expiresAt,
+            'checkoutTarget' => PriceProposalCheckoutTarget::normalize($checkoutTarget),
         ]], $context);
 
         $updatedProposal = $this->getProposal($proposalId, $context);
@@ -199,6 +201,7 @@ class PriceProposalDecisionService
             'token' => $proposal->getToken(),
             'tokenExpiresAt' => $proposal->getTokenExpiresAt()?->format(DATE_ATOM),
             'decisionAt' => $proposal->getDecisionAt()?->format(DATE_ATOM),
+            'checkoutTarget' => PriceProposalCheckoutTarget::normalize($proposal->getCheckoutTarget()),
         ];
     }
 }

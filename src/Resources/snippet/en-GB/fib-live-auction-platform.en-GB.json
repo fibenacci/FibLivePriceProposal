@@ -96,7 +96,9 @@
         "rejected": "Price proposal rejected",
         "completed": "Price proposal completed",
         "currentOfferLabel": "Current offer price:",
-        "checkoutCta": "Add to cart with negotiated price"
+        "checkoutCta": "Redeem accepted offer",
+        "checkoutCtaCart": "Add to cart with negotiated price",
+        "checkoutCtaCheckout": "Proceed to checkout with negotiated price"
       },
       "history": {
         "title": "Your price proposals for this product",

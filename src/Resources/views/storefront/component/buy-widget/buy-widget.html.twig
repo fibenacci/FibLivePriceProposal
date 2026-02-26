@@ -22,6 +22,18 @@
                 modalId: fibPriceProposalModalId
             } only %}
 
+            <div class="alert alert-info mt-3 d-none"
+                 data-fib-price-proposal-pdp-status="{{ product.id }}"
+                 role="status"
+                 aria-live="polite">
+                <div class="fw-semibold" data-fib-price-proposal-pdp-status-title></div>
+                <div class="small mt-1" data-fib-price-proposal-pdp-status-message></div>
+                <div class="small mt-2 d-none" data-fib-price-proposal-pdp-status-price-row>
+                    <span class="text-muted" data-fib-price-proposal-pdp-status-price-label></span>
+                    <strong class="ms-1" data-fib-price-proposal-pdp-status-price></strong>
+                </div>
+            </div>
+
             {% if customerPriceProposals and customerPriceProposals.hasProposals %}
                 {% set proposals = customerPriceProposals.proposals %}
                 {% set statusClassMap = {

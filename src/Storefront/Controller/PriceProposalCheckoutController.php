@@ -4,6 +4,7 @@ namespace Fib\PriceProposal\Storefront\Controller;
 
 use Fib\PriceProposal\Core\PriceProposal\Exception\PriceProposalException;
 use Fib\PriceProposal\Core\PriceProposal\PriceProposalCheckoutService;
+use Fib\PriceProposal\Core\PriceProposal\PriceProposalCheckoutTarget;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Checkout\Customer\CustomerEntity;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
@@ -32,9 +33,15 @@ class PriceProposalCheckoutController extends StorefrontController
 
             if (!$salesChannelContext->getCustomer() instanceof CustomerEntity) {
                 return $this->redirectToRoute('frontend.checkout.register.page', [
-                    'redirectTo' => 'frontend.checkout.confirm.page',
+                    'redirectTo' => PriceProposalCheckoutTarget::normalize($proposal->getCheckoutTarget()) === PriceProposalCheckoutTarget::CART
+                        ? 'frontend.checkout.cart.page'
+                        : 'frontend.checkout.confirm.page',
                     'proposalEmail' => $proposal->getEmail(),
                 ]);
+            }
+
+            if (PriceProposalCheckoutTarget::normalize($proposal->getCheckoutTarget()) === PriceProposalCheckoutTarget::CART) {
+                return $this->redirectToRoute('frontend.checkout.cart.page');
             }
 
             return $this->redirectToRoute('frontend.checkout.confirm.page');

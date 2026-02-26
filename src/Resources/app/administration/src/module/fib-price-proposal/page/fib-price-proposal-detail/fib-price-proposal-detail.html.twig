@@ -87,6 +87,16 @@
                             :disabled="!canDecide || isSaving"
                         />
 
+                        <sw-single-select
+                            v-model:value="decisionCheckoutTarget"
+                            :options="checkoutTargetOptions"
+                            label-property="label"
+                            value-property="value"
+                            :label="$tc('fib-live-auction.priceProposal.detail.checkoutTarget.label')"
+                            :help-text="$tc('fib-live-auction.priceProposal.detail.checkoutTarget.help')"
+                            :disabled="!canDecide || isSaving"
+                        />
+
                         <sw-textarea-field
                             v-model:value="decisionMessage"
                             :rows="5"

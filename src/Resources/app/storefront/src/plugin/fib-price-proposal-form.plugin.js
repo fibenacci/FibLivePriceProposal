@@ -4,6 +4,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
     static options = {
         statusUrlTemplate: '',
         pollInterval: 3000,
+        initialProposalState: null,
         texts: {
             pending: '',
             accepted: '',
@@ -11,6 +12,8 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             completed: '',
             submitSuccess: '',
             checkout: '',
+            checkoutCart: '',
+            checkoutCheckout: '',
             priceLabel: '',
         },
     };
@@ -29,17 +32,22 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             priceValue: this.el.querySelector('[data-fib-price-proposal-live-status-price]'),
             checkout: this.el.querySelector('[data-fib-price-proposal-live-status-checkout]'),
         };
+        this.pdpStatus = this.findPdpStatusElements();
+        this.buyWidgetCart = this.findBuyWidgetCartElements();
 
         this.pollTimer = null;
         this.currentToken = null;
         this.isSubmitting = false;
+        this.activeProposalBuyAction = null;
 
         this.el.addEventListener('submit', this.onSubmit.bind(this));
+        this.registerBuyWidgetSubmitOverride();
         this.restoreLastProposalPolling();
     }
 
     destroy() {
         this.stopPolling();
+        this.unregisterBuyWidgetSubmitOverride();
         super.destroy();
     }
 
@@ -83,7 +91,9 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             this.renderStatus(payload.proposal, {
                 submitMessage: payload.message || this.getText('submitSuccess'),
             });
+            this.persistLastProposalState(payload.proposal);
             this.startPolling(this.currentToken);
+            this.closeParentModal();
         }).catch((error) => {
             this.renderError(error.message || '');
         }).finally(() => {
@@ -93,9 +103,29 @@ export default class FibPriceProposalFormPlugin extends Plugin {
     }
 
     restoreLastProposalPolling() {
+        const initialProposalState = this.options?.initialProposalState;
+        if (initialProposalState?.token) {
+            this.currentToken = initialProposalState.token;
+            this.renderStatus(initialProposalState);
+            this.persistLastProposalToken(initialProposalState.token);
+            this.persistLastProposalState(initialProposalState);
+
+            if (initialProposalState.status !== 'completed' && !initialProposalState.redeemedAt) {
+                this.startPolling(initialProposalState.token);
+            }
+
+            return;
+        }
+
         const token = this.getStoredProposalToken();
         if (!token) {
+            this.clearStoredProposalState();
             return;
+        }
+
+        const proposalState = this.getStoredProposalState();
+        if (proposalState?.token === token) {
+            this.renderStatus(proposalState);
         }
 
         this.currentToken = token;
@@ -145,6 +175,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             }
 
             this.renderStatus(payload.proposal);
+            this.persistLastProposalState(payload.proposal);
 
             if (payload.proposal.status !== 'new') {
                 this.stopPolling();
@@ -152,12 +183,23 @@ export default class FibPriceProposalFormPlugin extends Plugin {
 
             if (payload.proposal.status === 'completed' || payload.proposal.redeemedAt) {
                 this.clearStoredProposalToken();
+                this.clearStoredProposalState();
             }
         });
     }
 
     renderStatus(proposal, options = {}) {
-        if (!this.liveStatus.container || !proposal) {
+        if (!proposal) {
+            return;
+        }
+
+        this.renderStatusBox(this.liveStatus, proposal, options);
+        this.renderStatusBox(this.pdpStatus, proposal, options);
+        this.syncBuyWidgetCheckoutOverride(proposal);
+    }
+
+    renderStatusBox(statusBox, proposal, options = {}) {
+        if (!statusBox?.container || !proposal) {
             return;
         }
 
@@ -173,77 +215,84 @@ export default class FibPriceProposalFormPlugin extends Plugin {
         const decisionMessage = proposal.decisionMessage || '';
         const fallbackMessage = submitMessage || decisionMessage || '';
 
-        this.liveStatus.container.classList.remove('d-none', 'alert-info', 'alert-success', 'alert-danger', 'alert-secondary');
-        this.liveStatus.container.classList.add(this.resolveAlertClass(status));
+        statusBox.container.classList.remove('d-none', 'alert-info', 'alert-success', 'alert-danger', 'alert-secondary');
+        statusBox.container.classList.add(this.resolveAlertClass(status));
 
-        if (this.liveStatus.title) {
-            this.liveStatus.title.textContent = titleMap[status] || status;
+        if (statusBox.title) {
+            statusBox.title.textContent = titleMap[status] || status;
         }
 
-        if (this.liveStatus.message) {
-            this.liveStatus.message.textContent = fallbackMessage;
+        if (statusBox.message) {
+            statusBox.message.textContent = fallbackMessage;
         }
 
-        this.renderPrice(proposal);
-        this.renderCheckout(proposal);
+        this.renderPrice(statusBox, proposal);
+        this.renderCheckout(statusBox, proposal);
     }
 
     renderError(message) {
-        if (!this.liveStatus.container) {
+        this.renderErrorBox(this.liveStatus, message);
+        this.renderErrorBox(this.pdpStatus, message);
+        this.syncBuyWidgetCheckoutOverride(null);
+    }
+
+    renderErrorBox(statusBox, message) {
+        if (!statusBox?.container) {
             return;
         }
 
-        this.liveStatus.container.classList.remove('d-none', 'alert-info', 'alert-success', 'alert-secondary');
-        this.liveStatus.container.classList.add('alert-danger');
+        statusBox.container.classList.remove('d-none', 'alert-info', 'alert-success', 'alert-secondary');
+        statusBox.container.classList.add('alert-danger');
 
-        if (this.liveStatus.title) {
-            this.liveStatus.title.textContent = message || this.getText('rejected');
+        if (statusBox.title) {
+            statusBox.title.textContent = message || this.getText('rejected');
         }
 
-        if (this.liveStatus.message) {
-            this.liveStatus.message.textContent = '';
+        if (statusBox.message) {
+            statusBox.message.textContent = '';
         }
 
-        if (this.liveStatus.priceRow) {
-            this.liveStatus.priceRow.classList.add('d-none');
+        if (statusBox.priceRow) {
+            statusBox.priceRow.classList.add('d-none');
         }
 
-        if (this.liveStatus.checkout) {
-            this.liveStatus.checkout.classList.add('d-none');
+        if (statusBox.checkout) {
+            statusBox.checkout.classList.add('d-none');
         }
     }
 
-    renderPrice(proposal) {
-        if (!this.liveStatus.priceRow || !this.liveStatus.priceLabel || !this.liveStatus.priceValue) {
+    renderPrice(statusBox, proposal) {
+        if (!statusBox?.priceRow || !statusBox.priceLabel || !statusBox.priceValue) {
             return;
         }
 
         const price = proposal.finalPrice ?? proposal.requestedPrice;
         if (price === null || price === undefined) {
-            this.liveStatus.priceRow.classList.add('d-none');
+            statusBox.priceRow.classList.add('d-none');
             return;
         }
 
-        this.liveStatus.priceLabel.textContent = this.getText('priceLabel');
-        this.liveStatus.priceValue.textContent = this.formatPrice(price);
-        this.liveStatus.priceRow.classList.remove('d-none');
+        statusBox.priceLabel.textContent = this.getText('priceLabel');
+        statusBox.priceValue.textContent = this.formatPrice(price);
+        statusBox.priceRow.classList.remove('d-none');
     }
 
-    renderCheckout(proposal) {
-        if (!this.liveStatus.checkout) {
+    renderCheckout(statusBox, proposal) {
+        if (!statusBox?.checkout) {
             return;
         }
 
         const canCheckout = proposal.status === 'accepted' && proposal.canCheckout && proposal.checkoutUrl;
         if (!canCheckout) {
-            this.liveStatus.checkout.classList.add('d-none');
-            this.liveStatus.checkout.setAttribute('href', '#');
+            statusBox.checkout.classList.add('d-none');
+            statusBox.checkout.setAttribute('href', '#');
             return;
         }
 
-        this.liveStatus.checkout.textContent = this.getText('checkout');
-        this.liveStatus.checkout.setAttribute('href', proposal.checkoutUrl);
-        this.liveStatus.checkout.classList.remove('d-none');
+        const ctaTextKey = proposal?.checkoutTarget === 'cart' ? 'checkoutCart' : 'checkoutCheckout';
+        statusBox.checkout.textContent = this.getText(ctaTextKey) || this.getText('checkout');
+        statusBox.checkout.setAttribute('href', proposal.checkoutUrl);
+        statusBox.checkout.classList.remove('d-none');
     }
 
     resolveAlertClass(status) {
@@ -314,6 +363,226 @@ export default class FibPriceProposalFormPlugin extends Plugin {
         return code || 'EUR';
     }
 
+    findPdpStatusElements() {
+        const productId = this.productIdInput?.value;
+        if (!productId || typeof document === 'undefined') {
+            return null;
+        }
+
+        const container = document.querySelector(`[data-fib-price-proposal-pdp-status="${productId}"]`);
+        if (!container) {
+            return null;
+        }
+
+        return {
+            container,
+            title: container.querySelector('[data-fib-price-proposal-pdp-status-title]'),
+            message: container.querySelector('[data-fib-price-proposal-pdp-status-message]'),
+            priceRow: container.querySelector('[data-fib-price-proposal-pdp-status-price-row]'),
+            priceLabel: container.querySelector('[data-fib-price-proposal-pdp-status-price-label]'),
+            priceValue: container.querySelector('[data-fib-price-proposal-pdp-status-price]'),
+            checkout: container.querySelector('[data-fib-price-proposal-pdp-status-checkout]'),
+        };
+    }
+
+    closeParentModal() {
+        const modalEl = this.el.closest('.modal');
+        if (!modalEl || !window.bootstrap?.Modal) {
+            return;
+        }
+
+        const modal = window.bootstrap.Modal.getInstance(modalEl)
+            || window.bootstrap.Modal.getOrCreateInstance(modalEl);
+
+        if (modal?.hide) {
+            modal.hide();
+        }
+    }
+
+    findBuyWidgetCartElements() {
+        const productId = this.productIdInput?.value;
+        if (!productId || typeof document === 'undefined') {
+            return null;
+        }
+
+        const referencedIdInput = document.querySelector(
+            `input[name$="[referencedId]"][value="${productId}"]`
+        );
+        const form = referencedIdInput?.closest('form');
+        const submitButton = form?.querySelector('button[type="submit"]');
+        const redirectToInput = form?.querySelector('input[name="redirectTo"]');
+        const redirectParametersInput = form?.querySelector('[data-redirect-parameters="true"]');
+
+        if (!form || !submitButton) {
+            return null;
+        }
+
+        return {
+            form,
+            submitButton,
+            productId,
+            redirectToInput,
+            redirectParametersInput,
+            defaultButtonText: submitButton.textContent || '',
+            defaultRedirectTo: redirectToInput?.value || '',
+            defaultRedirectParameters: redirectParametersInput?.value || '',
+            defaultRedirectParametersDisabled: Boolean(redirectParametersInput?.disabled),
+        };
+    }
+
+    registerBuyWidgetSubmitOverride() {
+        if (!this.buyWidgetCart?.form) {
+            return;
+        }
+
+        this.onBuyWidgetSubmitBound = this.onBuyWidgetSubmit.bind(this);
+        this.buyWidgetCart.form.addEventListener('submit', this.onBuyWidgetSubmitBound, true);
+    }
+
+    unregisterBuyWidgetSubmitOverride() {
+        if (!this.buyWidgetCart?.form) {
+            return;
+        }
+
+        if (this.onBuyWidgetSubmitBound) {
+            this.buyWidgetCart.form.removeEventListener('submit', this.onBuyWidgetSubmitBound, true);
+            this.onBuyWidgetSubmitBound = null;
+        }
+    }
+
+    onBuyWidgetSubmit(event) {
+        if (!this.activeProposalBuyAction || this.activeProposalBuyAction.checkoutTarget !== 'checkout') {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        this.submitBuyWidgetFormNatively();
+    }
+
+    syncBuyWidgetCheckoutOverride(proposal) {
+        if (!this.buyWidgetCart?.submitButton) {
+            return;
+        }
+
+        const canCheckout = Boolean(
+            proposal?.status === 'accepted'
+            && proposal?.canCheckout
+            && proposal?.token
+        );
+
+        if (canCheckout) {
+            const checkoutTarget = proposal?.checkoutTarget === 'cart' ? 'cart' : 'checkout';
+
+            this.activeProposalBuyAction = {
+                token: proposal.token,
+                checkoutTarget,
+            };
+            this.setBuyWidgetProposalPayloadToken(proposal.token);
+            this.setBuyWidgetRedirectTarget(checkoutTarget === 'checkout' ? 'checkout' : null);
+
+            return;
+        }
+
+        this.activeProposalBuyAction = null;
+        this.setBuyWidgetProposalPayloadToken(null);
+        this.setBuyWidgetRedirectTarget(null);
+    }
+
+    ensureBuyWidgetProposalPayloadInput() {
+        if (!this.buyWidgetCart?.form || !this.buyWidgetCart.productId) {
+            return null;
+        }
+
+        const inputName = `lineItems[${this.buyWidgetCart.productId}][payload]`;
+        let input = this.buyWidgetCart.form.querySelector(`input[name="${inputName}"]`);
+
+        if (!input) {
+            input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = inputName;
+            input.disabled = true;
+            this.buyWidgetCart.form.appendChild(input);
+        }
+
+        return input;
+    }
+
+    setBuyWidgetProposalPayloadToken(token) {
+        const input = this.ensureBuyWidgetProposalPayloadInput();
+        if (!input) {
+            return;
+        }
+
+        const payload = this.parseBuyWidgetPayload(input.value);
+
+        if (!token) {
+            delete payload.priceProposalToken;
+            input.value = JSON.stringify(payload);
+            input.disabled = Object.keys(payload).length === 0;
+
+            return;
+        }
+
+        input.disabled = false;
+        payload.priceProposalToken = token;
+        input.value = JSON.stringify(payload);
+    }
+
+    parseBuyWidgetPayload(rawValue) {
+        if (!rawValue) {
+            return {};
+        }
+
+        try {
+            const parsed = JSON.parse(rawValue);
+
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                return {};
+            }
+
+            return parsed;
+        } catch (_error) {
+            return {};
+        }
+    }
+
+    setBuyWidgetRedirectTarget(checkoutTarget) {
+        if (!this.buyWidgetCart?.redirectToInput) {
+            return;
+        }
+
+        if (!checkoutTarget) {
+            this.buyWidgetCart.redirectToInput.value = this.buyWidgetCart.defaultRedirectTo;
+
+            if (this.buyWidgetCart.redirectParametersInput) {
+                this.buyWidgetCart.redirectParametersInput.value = this.buyWidgetCart.defaultRedirectParameters;
+                this.buyWidgetCart.redirectParametersInput.disabled = this.buyWidgetCart.defaultRedirectParametersDisabled;
+            }
+
+            return;
+        }
+
+        this.buyWidgetCart.redirectToInput.value = checkoutTarget === 'cart'
+            ? 'frontend.checkout.cart.page'
+            : 'frontend.checkout.confirm.page';
+
+        if (this.buyWidgetCart.redirectParametersInput) {
+            this.buyWidgetCart.redirectParametersInput.disabled = true;
+            this.buyWidgetCart.redirectParametersInput.value = '{}';
+        }
+    }
+
+    submitBuyWidgetFormNatively() {
+        const form = this.buyWidgetCart?.form;
+        if (!form) {
+            return;
+        }
+
+        HTMLFormElement.prototype.submit.call(form);
+    }
+
     getStorageKey() {
         const productId = this.productIdInput?.value || '';
         if (!productId) {
@@ -358,6 +627,64 @@ export default class FibPriceProposalFormPlugin extends Plugin {
         try {
             window.localStorage.removeItem(key);
         } catch (_error) {
+        }
+    }
+
+    getStateStorageKey() {
+        const productId = this.productIdInput?.value || '';
+        if (!productId) {
+            return null;
+        }
+
+        return `fib-price-proposal-live-state:${productId}`;
+    }
+
+    persistLastProposalState(proposal) {
+        const key = this.getStateStorageKey();
+        if (!key || !proposal?.token) {
+            return;
+        }
+
+        try {
+            window.localStorage.setItem(key, JSON.stringify(proposal));
+        } catch (_error) {
+            // ignore storage failures
+        }
+    }
+
+    getStoredProposalState() {
+        const key = this.getStateStorageKey();
+        if (!key) {
+            return null;
+        }
+
+        try {
+            const rawValue = window.localStorage.getItem(key);
+            if (!rawValue) {
+                return null;
+            }
+
+            const parsed = JSON.parse(rawValue);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                return null;
+            }
+
+            return parsed;
+        } catch (_error) {
+            return null;
+        }
+    }
+
+    clearStoredProposalState() {
+        const key = this.getStateStorageKey();
+        if (!key) {
+            return;
+        }
+
+        try {
+            window.localStorage.removeItem(key);
+        } catch (_error) {
+            // ignore storage failures
         }
     }
 }

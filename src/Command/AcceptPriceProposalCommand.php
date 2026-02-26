@@ -45,7 +45,7 @@ class AcceptPriceProposalCommand extends Command
         $price = is_string($priceOption) && $priceOption !== '' ? $priceOption : null;
         $message = is_string($messageOption) && $messageOption !== '' ? $messageOption : null;
 
-        $this->decisionService->accept($proposalId, $price, $message, Context::createDefaultContext());
+        $this->decisionService->accept($proposalId, $price, $message, null, Context::createDefaultContext());
         $output->writeln(sprintf('<info>Preisvorschlag %s akzeptiert.</info>', $proposalId));
 
         return self::SUCCESS;

@@ -22,6 +22,7 @@ Component.register('fib-price-proposal-detail', {
             isResending: false,
             decisionFinalPrice: null,
             decisionMessage: '',
+            decisionCheckoutTarget: 'checkout',
         };
     },
 
@@ -32,6 +33,19 @@ Component.register('fib-price-proposal-detail', {
 
         canDecide() {
             return this.proposal?.status === 'new';
+        },
+
+        checkoutTargetOptions() {
+            return [
+                {
+                    value: 'checkout',
+                    label: this.$tc('fib-live-auction.priceProposal.detail.checkoutTarget.options.checkout'),
+                },
+                {
+                    value: 'cart',
+                    label: this.$tc('fib-live-auction.priceProposal.detail.checkoutTarget.options.cart'),
+                },
+            ];
         },
     },
 
@@ -71,6 +85,7 @@ Component.register('fib-price-proposal-detail', {
                 this.proposal = result.first() ?? null;
                 this.decisionFinalPrice = this.proposal?.finalPrice ?? this.proposal?.requestedPrice ?? null;
                 this.decisionMessage = this.proposal?.decisionMessage ?? '';
+                this.decisionCheckoutTarget = this.proposal?.checkoutTarget ?? 'checkout';
             }).catch(() => {
                 this.createNotificationError({
                     message: this.$tc('fib-live-auction.priceProposal.notifications.loadError'),
@@ -127,6 +142,7 @@ Component.register('fib-price-proposal-detail', {
             return this.fibPriceProposalDecisionService.accept(this.proposal.id, {
                 finalPrice: this.decisionFinalPrice,
                 message: this.decisionMessage,
+                checkoutTarget: this.decisionCheckoutTarget,
             }).then(() => {
                 this.createNotificationSuccess({
                     message: this.$tc('fib-live-auction.priceProposal.notifications.acceptSuccess'),

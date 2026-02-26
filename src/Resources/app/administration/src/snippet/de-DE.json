@@ -167,6 +167,14 @@
         "title": "Preisvorschlag",
         "resendMail": "E-Mail erneut senden",
         "backToList": "Zur Übersicht",
+        "checkoutTarget": {
+          "label": "Kund:in weiterleiten zu",
+          "help": "Legt fest, ob der akzeptierte Preisvorschlag beim Einlösen zur Warenkorbseite oder direkt zur Kasse führt.",
+          "options": {
+            "checkout": "Kasse",
+            "cart": "Warenkorb"
+          }
+        },
         "notFoundTitle": "Preisvorschlag nicht gefunden",
         "notFoundDescription": "Der angeforderte Preisvorschlag existiert nicht oder wurde gelöscht.",
         "fields": {

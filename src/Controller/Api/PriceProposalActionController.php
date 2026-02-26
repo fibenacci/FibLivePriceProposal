@@ -30,9 +30,10 @@ class PriceProposalActionController extends AbstractController
         Context $context
     ): JsonResponse {
         $finalPrice = $dataBag->getString('finalPrice');
-        $message = $dataBag->get('message');
+        $message = $dataBag->getString('message');
+        $checkoutTarget = $dataBag->getString('checkoutTarget');
 
-        $this->decisionService->accept($id, $finalPrice, $message, $context);
+        $this->decisionService->accept($id, $finalPrice, $message, $checkoutTarget, $context);
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
@@ -48,7 +49,7 @@ class PriceProposalActionController extends AbstractController
         RequestDataBag $dataBag,
         Context $context
     ): JsonResponse {
-        $message = $dataBag->get('message');
+        $message = $dataBag->getString('message');
 
         $this->decisionService->reject($id, $message, $context);
 

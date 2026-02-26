@@ -265,6 +265,7 @@ class PriceProposalService
             'redeemedAt' => $proposal->getRedeemedAt()?->format(DATE_ATOM),
             'isExpired' => $isExpired,
             'canCheckout' => $canCheckout,
+            'checkoutTarget' => PriceProposalCheckoutTarget::normalize($proposal->getCheckoutTarget()),
         ];
     }
 
@@ -284,6 +285,7 @@ class PriceProposalService
             'message' => $proposal->getMessage(),
             'decisionMessage' => $proposal->getDecisionMessage(),
             'token' => $proposal->getToken(),
+            'checkoutTarget' => PriceProposalCheckoutTarget::normalize($proposal->getCheckoutTarget()),
         ];
     }
 }

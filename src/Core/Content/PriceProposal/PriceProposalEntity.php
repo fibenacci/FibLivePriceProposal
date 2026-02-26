@@ -52,6 +52,8 @@ class PriceProposalEntity extends Entity
 
     protected ?\DateTimeInterface $completedAt = null;
 
+    protected ?string $checkoutTarget = null;
+
     protected ?ProductEntity $product = null;
 
     protected ?CustomerEntity $customer = null;
@@ -250,6 +252,16 @@ class PriceProposalEntity extends Entity
     public function setCompletedAt(?\DateTimeInterface $completedAt): void
     {
         $this->completedAt = $completedAt;
+    }
+
+    public function getCheckoutTarget(): ?string
+    {
+        return $this->checkoutTarget;
+    }
+
+    public function setCheckoutTarget(?string $checkoutTarget): void
+    {
+        $this->checkoutTarget = $checkoutTarget;
     }
 
     public function getProduct(): ?ProductEntity

@@ -1,7 +1,60 @@
 {% block fib_live_price_proposal_form %}
+    {% set customerPriceProposals = product.extensions.fibCustomerPriceProposals ?? null %}
+    {% set initialProposal = null %}
+
+    {% if customerPriceProposals and customerPriceProposals.hasProposals %}
+        {% for existingProposal in customerPriceProposals.proposals %}
+            {% set isExpired = existingProposal.tokenExpiresAt and existingProposal.tokenExpiresAt|date('U') < 'now'|date('U') %}
+            {% set isRedeemed = existingProposal.redeemedAt is not empty %}
+            {% set canCheckout = existingProposal.status == 'accepted' and not isExpired and not isRedeemed %}
+
+            {% if initialProposal is null %}
+                {% set initialProposal = {
+                    id: existingProposal.id,
+                    token: existingProposal.token,
+                    status: existingProposal.status,
+                    requestedPrice: existingProposal.requestedPrice,
+                    finalPrice: existingProposal.finalPrice,
+                    message: existingProposal.message,
+                    decisionMessage: existingProposal.decisionMessage,
+                    proposalNumber: existingProposal.proposalNumber,
+                    decisionAt: existingProposal.decisionAt ? existingProposal.decisionAt|date('c') : null,
+                    tokenExpiresAt: existingProposal.tokenExpiresAt ? existingProposal.tokenExpiresAt|date('c') : null,
+                    redeemedAt: existingProposal.redeemedAt ? existingProposal.redeemedAt|date('c') : null,
+                    isExpired: isExpired,
+                    canCheckout: canCheckout,
+                    checkoutTarget: existingProposal.checkoutTarget ?: 'checkout',
+                    checkoutUrl: path('frontend.fib.price_proposal.checkout', { token: existingProposal.token })
+                } %}
+            {% endif %}
+
+            {% if canCheckout %}
+                {% set initialProposal = {
+                    id: existingProposal.id,
+                    token: existingProposal.token,
+                    status: existingProposal.status,
+                    requestedPrice: existingProposal.requestedPrice,
+                    finalPrice: existingProposal.finalPrice,
+                    message: existingProposal.message,
+                    decisionMessage: existingProposal.decisionMessage,
+                    proposalNumber: existingProposal.proposalNumber,
+                    decisionAt: existingProposal.decisionAt ? existingProposal.decisionAt|date('c') : null,
+                    tokenExpiresAt: existingProposal.tokenExpiresAt ? existingProposal.tokenExpiresAt|date('c') : null,
+                    redeemedAt: existingProposal.redeemedAt ? existingProposal.redeemedAt|date('c') : null,
+                    isExpired: isExpired,
+                    canCheckout: true,
+                    checkoutTarget: existingProposal.checkoutTarget ?: 'checkout',
+                    checkoutUrl: path('frontend.fib.price_proposal.checkout', { token: existingProposal.token })
+                } %}
+                {% break %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
     {% set fibPriceProposalFormOptions = {
         statusUrlTemplate: path('frontend.fib.price_proposal.status', { token: '__TOKEN__' }),
         pollInterval: 3000,
+        initialProposalState: initialProposal,
         texts: {
             pending: 'fibLiveAuction.priceProposal.live.pending'|trans|striptags,
             accepted: 'fibLiveAuction.priceProposal.live.accepted'|trans|striptags,
@@ -9,6 +62,8 @@
             completed: 'fibLiveAuction.priceProposal.live.completed'|trans|striptags,
             submitSuccess: 'fibLiveAuction.priceProposal.live.submitSuccess'|trans|striptags,
             checkout: 'fibLiveAuction.priceProposal.live.checkoutCta'|trans|striptags,
+            checkoutCart: 'fibLiveAuction.priceProposal.live.checkoutCtaCart'|trans|striptags,
+            checkoutCheckout: 'fibLiveAuction.priceProposal.live.checkoutCtaCheckout'|trans|striptags,
             priceLabel: 'fibLiveAuction.priceProposal.live.currentOfferLabel'|trans|striptags
         }
     } %}

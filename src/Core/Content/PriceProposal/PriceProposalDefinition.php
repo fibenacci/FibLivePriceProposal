@@ -64,6 +64,7 @@ class PriceProposalDefinition extends EntityDefinition
             new DateTimeField('decision_at', 'decisionAt'),
             new DateTimeField('redeemed_at', 'redeemedAt'),
             new DateTimeField('completed_at', 'completedAt'),
+            new StringField('checkout_target', 'checkoutTarget', 32),
 
             new ManyToOneAssociationField('product', 'product_id', ProductDefinition::class, 'id', false),
             new ManyToOneAssociationField('customer', 'customer_id', CustomerDefinition::class, 'id', true),
