@@ -1,4 +1,6 @@
 import Plugin from 'src/plugin-system/plugin.class';
+import ScopedLocalStorageHelper from '../helper/scoped-local-storage.helper';
+import SmartPollerHelper from '../helper/smart-poller.helper';
 
 export default class FibPriceProposalFormPlugin extends Plugin {
     static options = {
@@ -35,10 +37,20 @@ export default class FibPriceProposalFormPlugin extends Plugin {
         this.pdpStatus = this.findPdpStatusElements();
         this.buyWidgetCart = this.findBuyWidgetCartElements();
 
-        this.pollTimer = null;
         this.currentToken = null;
         this.isSubmitting = false;
         this.activeProposalBuyAction = null;
+        this.storage = new ScopedLocalStorageHelper('fib-price-proposal');
+        this.statusPoller = new SmartPollerHelper({
+            baseInterval: this.getPollInterval(),
+            hiddenInterval: Math.max(this.getPollInterval() * 4, 15000),
+            maxInterval: Math.max(this.getPollInterval() * 10, 60000),
+            errorBackoffFactor: 2,
+            onTick: (token) => this.fetchStatus(token),
+            onError: () => {
+                // network errors are retried with backoff; UI remains in last known state
+            },
+        });
 
         this.el.addEventListener('submit', this.onSubmit.bind(this));
         this.registerBuyWidgetSubmitOverride();
@@ -138,19 +150,12 @@ export default class FibPriceProposalFormPlugin extends Plugin {
         }
 
         this.stopPolling();
-        this.fetchStatus(token);
-
-        const intervalMs = this.getPollInterval();
-
-        this.pollTimer = window.setInterval(() => {
-            this.fetchStatus(token);
-        }, intervalMs);
+        this.statusPoller.start(token);
     }
 
     stopPolling() {
-        if (this.pollTimer) {
-            window.clearInterval(this.pollTimer);
-            this.pollTimer = null;
+        if (this.statusPoller) {
+            this.statusPoller.stop();
         }
     }
 
@@ -160,7 +165,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return;
         }
 
-        window.fetch(statusUrl, {
+        return fetch(statusUrl, {
             method: 'GET',
             credentials: 'same-origin',
             headers: {
@@ -177,14 +182,17 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             this.renderStatus(payload.proposal);
             this.persistLastProposalState(payload.proposal);
 
-            if (payload.proposal.status !== 'new') {
-                this.stopPolling();
-            }
-
-            if (payload.proposal.status === 'completed' || payload.proposal.redeemedAt) {
+            const isCompleted = payload.proposal.status === 'completed' || payload.proposal.redeemedAt;
+            if (isCompleted) {
                 this.clearStoredProposalToken();
                 this.clearStoredProposalState();
             }
+
+            if (payload.proposal.status !== 'new') {
+                return false;
+            }
+
+            return true;
         });
     }
 
@@ -598,11 +606,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return;
         }
 
-        try {
-            window.localStorage.setItem(key, token);
-        } catch (_error) {
-            // ignore storage failures
-        }
+        this.storage?.setString(key, token);
     }
 
     getStoredProposalToken() {
@@ -611,11 +615,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return null;
         }
 
-        try {
-            return window.localStorage.getItem(key);
-        } catch (_error) {
-            return null;
-        }
+        return this.storage?.getString(key) ?? null;
     }
 
     clearStoredProposalToken() {
@@ -624,10 +624,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return;
         }
 
-        try {
-            window.localStorage.removeItem(key);
-        } catch (_error) {
-        }
+        this.storage?.remove(key);
     }
 
     getStateStorageKey() {
@@ -645,11 +642,7 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return;
         }
 
-        try {
-            window.localStorage.setItem(key, JSON.stringify(proposal));
-        } catch (_error) {
-            // ignore storage failures
-        }
+        this.storage?.setJson(key, proposal);
     }
 
     getStoredProposalState() {
@@ -658,21 +651,12 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return null;
         }
 
-        try {
-            const rawValue = window.localStorage.getItem(key);
-            if (!rawValue) {
-                return null;
-            }
-
-            const parsed = JSON.parse(rawValue);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-                return null;
-            }
-
-            return parsed;
-        } catch (_error) {
+        const parsed = this.storage?.getJson(key);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
             return null;
         }
+
+        return parsed;
     }
 
     clearStoredProposalState() {
@@ -681,10 +665,6 @@ export default class FibPriceProposalFormPlugin extends Plugin {
             return;
         }
 
-        try {
-            window.localStorage.removeItem(key);
-        } catch (_error) {
-            // ignore storage failures
-        }
+        this.storage?.remove(key);
     }
 }
