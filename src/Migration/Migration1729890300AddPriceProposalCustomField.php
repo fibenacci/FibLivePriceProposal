@@ -30,10 +30,11 @@ class Migration1729890300AddPriceProposalCustomField extends MigrationStep
     private function createFieldSet(Connection $connection): void
     {
         $exists = $connection->fetchOne(<<<SQL
-SELECT 1
-FROM custom_field_set
-WHERE `name` = "fib_price_proposal"
-SQL);
+            SELECT 1
+            FROM custom_field_set
+            WHERE `name` = "fib_price_proposal"
+        SQL);
+
         if ($exists) {
             return;
         }
@@ -55,10 +56,11 @@ SQL);
     private function createField(Connection $connection): void
     {
         $exists = $connection->fetchOne(<<<SQL
-SELECT 1
-FROM custom_field
-WHERE `name` = "fib_price_proposal_enabled"
-SQL);
+            SELECT 1
+            FROM custom_field
+            WHERE `name` = "fib_price_proposal_enabled"
+        SQL);
+
         if ($exists) {
             return;
         }
@@ -84,13 +86,12 @@ SQL);
 
     private function createRelation(Connection $connection): void
     {
-        $exists = $connection->fetchOne(
-            <<<SQL
-SELECT 1
-FROM custom_field_set_relation
-WHERE `set_id` = :set
-  AND `entity_name` = "product"
-SQL,
+        $exists = $connection->fetchOne(<<<SQL
+            SELECT 1
+            FROM custom_field_set_relation
+            WHERE `set_id` = :set
+              AND `entity_name` = "product"
+        SQL,
             ['set' => Uuid::fromHexToBytes(self::FIELD_SET_ID)]
         );
 

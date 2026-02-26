@@ -14,6 +14,12 @@
             <label>Preisvorschlag als Rabattposition im Warenkorb anzeigen</label>
             <defaultValue>false</defaultValue>
         </input-field>
+        <input-field type="bool">
+            <name>priceProposalAutoRejectBelowMinimumEnabled</name>
+            <label>Automatisch ablehnen unter Mindestpreis</label>
+            <helpText>Aktiviert die automatische Ablehnung für Preisvorschläge unter dem Mindestpreis. Kann pro Produkt per Custom Field überschrieben werden.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
         <input-field type="text">
             <name>priceProposalSenderName</name>
             <label>Absendername Preisvorschlag</label>

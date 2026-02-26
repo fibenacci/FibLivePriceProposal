@@ -16,9 +16,7 @@ class Migration1763000100FixPriceProposalOrderVersionReference extends Migration
 
     public function update(Connection $connection): void
     {
-        $schemaManager = method_exists($connection, 'createSchemaManager')
-            ? $connection->createSchemaManager()
-            : $connection->getSchemaManager();
+        $schemaManager = $connection->createSchemaManager();
 
         $columns = array_map(
             static fn (string $columnName): string => strtolower($columnName),

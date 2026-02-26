@@ -207,6 +207,15 @@
         "resendSuccess": "Email has been resent.",
         "resendError": "Email could not be resent.",
         "decisionError": "Action could not be completed. Please try again."
+      },
+      "productSettings": {
+        "enabledLabel": "Allow price proposals",
+        "enabledHelp": "Enables the price proposal button on the product page.",
+        "autoRejectEnabledLabel": "Auto reject below minimum",
+        "autoRejectEnabledHelp": "Automatically rejects proposals below the minimum amount for this product. If not saved on the product yet, the global plugin switch applies.",
+        "minimumPriceLabel": "Minimum price proposal",
+        "minimumPricePlaceholder": "Optional product-specific minimum amount",
+        "minimumPriceHelp": "Proposals below this amount are rejected automatically when auto-reject is enabled."
       }
     },
     "buyback": {

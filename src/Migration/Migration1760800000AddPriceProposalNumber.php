@@ -21,44 +21,38 @@ class Migration1760800000AddPriceProposalNumber extends MigrationStep
             array_keys($schemaManager->listTableColumns('fib_price_proposal'))
         );
 
-        $connection->executeStatement(
-            <<<SQL
-CREATE TABLE IF NOT EXISTS `fib_price_proposal_number_sequence` (
-    `technical_name` VARCHAR(64) NOT NULL,
-    `counter` BIGINT NOT NULL DEFAULT 0,
-    `created_at` DATETIME(3) NOT NULL,
-    `updated_at` DATETIME(3) NULL,
-    PRIMARY KEY (`technical_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-SQL
-        );
+        $connection->executeStatement(<<<SQL
+            CREATE TABLE IF NOT EXISTS `fib_price_proposal_number_sequence` (
+                `technical_name` VARCHAR(64) NOT NULL,
+                `counter` BIGINT NOT NULL DEFAULT 0,
+                `created_at` DATETIME(3) NOT NULL,
+                `updated_at` DATETIME(3) NULL,
+                PRIMARY KEY (`technical_name`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        SQL);
 
-        $connection->executeStatement(
-            <<<SQL
-INSERT INTO `fib_price_proposal_number_sequence` (`technical_name`, `counter`, `created_at`)
-VALUES (:technicalName, 0, NOW(3))
-ON DUPLICATE KEY UPDATE `technical_name` = `technical_name`
-SQL,
+        $connection->executeStatement(<<<SQL
+            INSERT INTO `fib_price_proposal_number_sequence` (`technical_name`, `counter`, `created_at`)
+            VALUES (:technicalName, 0, NOW(3))
+            ON DUPLICATE KEY UPDATE `technical_name` = `technical_name`
+        SQL,
             ['technicalName' => 'fib_price_proposal']
         );
 
         if (!\in_array('proposal_number', $priceProposalColumns, true)) {
-            $connection->executeStatement(
-                <<<SQL
-ALTER TABLE `fib_price_proposal`
-ADD COLUMN `proposal_number` VARCHAR(64) NULL AFTER `email`
-SQL
-            );
+            $connection->executeStatement(<<<SQL
+                ALTER TABLE `fib_price_proposal`
+                ADD COLUMN `proposal_number` VARCHAR(64) NULL AFTER `email`
+            SQL);
         }
 
-        $indexExists = (bool) $connection->fetchOne(
-            <<<SQL
-SELECT COUNT(*)
-FROM INFORMATION_SCHEMA.STATISTICS
-WHERE TABLE_SCHEMA = DATABASE()
-  AND TABLE_NAME = :tableName
-  AND INDEX_NAME = :indexName
-SQL,
+        $indexExists = (bool) $connection->fetchOne(<<<SQL
+                SELECT COUNT(*)
+                FROM INFORMATION_SCHEMA.STATISTICS
+                WHERE TABLE_SCHEMA = DATABASE()
+                  AND TABLE_NAME = :tableName
+                  AND INDEX_NAME = :indexName
+            SQL,
             [
                 'tableName' => 'fib_price_proposal',
                 'indexName' => 'uniq.fib_price_proposal.proposal_number',
@@ -66,12 +60,10 @@ SQL,
         );
 
         if (!$indexExists) {
-            $connection->executeStatement(
-                <<<SQL
-CREATE UNIQUE INDEX `uniq.fib_price_proposal.proposal_number`
-ON `fib_price_proposal` (`proposal_number`)
-SQL
-            );
+            $connection->executeStatement(<<<SQL
+                CREATE UNIQUE INDEX `uniq.fib_price_proposal.proposal_number`
+                ON `fib_price_proposal` (`proposal_number`)
+            SQL);
         }
 
         // Backfill existing rows deterministically by creation order.
@@ -138,8 +130,7 @@ SQL,
                 <<<SQL
 ALTER TABLE `fib_price_proposal`
 MODIFY COLUMN `proposal_number` VARCHAR(64) NOT NULL
-SQL
-            );
+SQL);
         }
     }
 

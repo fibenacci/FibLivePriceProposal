@@ -86,6 +86,9 @@
       "adminNotification": {
         "submitted": "New price proposal %proposalNumber% from %email% received (price: %requestedPrice%)."
       },
+      "autoReject": {
+        "minimumPrice": "Your price proposal was rejected automatically because it is below the minimum amount (%minimum%)."
+      },
       "live": {
         "submitSuccess": "Price proposal submitted. We are reviewing it and will update the status automatically.",
         "pending": "Price proposal received",

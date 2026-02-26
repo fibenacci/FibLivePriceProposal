@@ -13,6 +13,7 @@
             <argument type="service" id="Fib\PriceProposal\Core\PriceProposal\PriceProposalNumberGenerator"/>
             <argument type="service" id="event_dispatcher"/>
             <argument type="service" id="Shopware\Core\Framework\Notification\NotificationService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="translator"/>
         </service>
 

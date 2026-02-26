@@ -3,6 +3,7 @@
 namespace Fib\PriceProposal\Storefront\Page\Account\PriceProposal;
 
 use Fib\PriceProposal\Core\Content\PriceProposal\PriceProposalCollection;
+use Shopware\Core\Checkout\Cart\CartException;
 use Shopware\Core\Checkout\Cart\Exception\CustomerNotLoggedInException;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -31,7 +32,7 @@ class CustomerPriceProposalPageLoader
     public function load(Request $request, SalesChannelContext $context): CustomerPriceProposalPage
     {
         if (!$context->getCustomerId()) {
-            throw new CustomerNotLoggedInException();
+            throw CartException::customerNotLoggedIn();
         }
 
         $page = $this->genericLoader->load($request, $context);

@@ -86,6 +86,9 @@
       "adminNotification": {
         "submitted": "Neuer Preisvorschlag %proposalNumber% von %email% eingegangen (Preis: %requestedPrice%)."
       },
+      "autoReject": {
+        "minimumPrice": "Ihr Preisvorschlag wurde automatisch abgelehnt, da er unter dem Mindestbetrag (%minimum%) liegt."
+      },
       "live": {
         "submitSuccess": "Preisvorschlag gesendet. Wir prüfen Ihr Angebot und aktualisieren den Status automatisch.",
         "pending": "Preisvorschlag eingegangen",

@@ -207,6 +207,15 @@
         "resendSuccess": "E-Mail wurde erneut versendet.",
         "resendError": "E-Mail konnte nicht erneut versendet werden.",
         "decisionError": "Aktion konnte nicht ausgeführt werden. Bitte erneut versuchen."
+      },
+      "productSettings": {
+        "enabledLabel": "Preisvorschläge erlauben",
+        "enabledHelp": "Aktiviert den Preisvorschlag-Button auf der Produktseite.",
+        "autoRejectEnabledLabel": "Automatisch ablehnen unter Mindestpreis",
+        "autoRejectEnabledHelp": "Lehnt Preisvorschläge unter dem Mindestbetrag für dieses Produkt automatisch ab. Wenn am Produkt noch nicht gespeichert, gilt der globale Plugin-Schalter.",
+        "minimumPriceLabel": "Mindestpreisvorschlag",
+        "minimumPricePlaceholder": "Optionaler produktspezifischer Mindestbetrag",
+        "minimumPriceHelp": "Preisvorschläge unter diesem Betrag werden automatisch abgelehnt, wenn die automatische Ablehnung aktiviert ist."
       }
     },
     "buyback": {

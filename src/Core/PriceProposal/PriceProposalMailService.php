@@ -4,6 +4,7 @@ namespace Fib\PriceProposal\Core\PriceProposal;
 
 use Fib\PriceProposal\Core\Content\PriceProposal\PriceProposalEntity;
 use Shopware\Core\Content\Mail\Service\AbstractMailService;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -20,6 +21,8 @@ class PriceProposalMailService
 
     public function sendAcceptedMail(PriceProposalEntity $proposal, string $checkoutUrl): void
     {
+        $context = Context::createDefaultContext();
+
         $this->mailService->send([
             'recipients' => [
                 $proposal->getEmail() => $proposal->getEmail(),
@@ -37,12 +40,13 @@ class PriceProposalMailService
                 $checkoutUrl
             ),
             'subject' => $this->translator->trans('fibLiveAuction.mail.priceProposal.acceptedSubject'),
-        ], null, null, null);
+        ], $context, []);
     }
 
     public function sendRejectedMail(PriceProposalEntity $proposal): void
     {
         $message = $proposal->getDecisionMessage() ?: $this->translator->trans('fibLiveAuction.mail.priceProposal.rejectedDefaultMessage');
+        $context = Context::createDefaultContext();
 
         $this->mailService->send([
             'recipients' => [
@@ -53,7 +57,7 @@ class PriceProposalMailService
             'contentHtml' => sprintf('<p>%s</p>', $message),
             'contentPlain' => $message,
             'subject' => $this->translator->trans('fibLiveAuction.mail.priceProposal.rejectedSubject'),
-        ], null, null, null);
+        ], $context, []);
     }
 
     private function getSenderName(): string

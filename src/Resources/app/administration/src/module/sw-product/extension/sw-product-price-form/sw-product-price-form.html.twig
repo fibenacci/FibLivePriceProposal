@@ -1,0 +1,30 @@
+{% block sw_product_price_form_fields %}
+    {% parent %}
+
+    <sw-container columns="1fr" gap="0px" class="sw-product-price-form__prices">
+        <sw-switch-field
+            v-model:value="priceProposalEnabled"
+            :disabled="!allowEdit"
+            :label="$tc('fib-live-auction.priceProposal.productSettings.enabledLabel')"
+            :help-text="$tc('fib-live-auction.priceProposal.productSettings.enabledHelp')"
+        />
+
+        <sw-switch-field
+            v-model:value="priceProposalAutoRejectBelowMinimumEnabled"
+            :disabled="!allowEdit || !priceProposalEnabled"
+            :label="$tc('fib-live-auction.priceProposal.productSettings.autoRejectEnabledLabel')"
+            :help-text="$tc('fib-live-auction.priceProposal.productSettings.autoRejectEnabledHelp')"
+        />
+
+        <mt-number-field
+            v-model="priceProposalMinimumPrice"
+            number-type="float"
+            :step="0.01"
+            :min="0"
+            :disabled="!allowEdit || !priceProposalEnabled"
+            :label="$tc('fib-live-auction.priceProposal.productSettings.minimumPriceLabel')"
+            :placeholder="$tc('fib-live-auction.priceProposal.productSettings.minimumPricePlaceholder')"
+            :help-text="$tc('fib-live-auction.priceProposal.productSettings.minimumPriceHelp')"
+        />
+    </sw-container>
+{% endblock %}

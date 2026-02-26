@@ -4,6 +4,7 @@ namespace Fib\PriceProposal\Storefront\Controller;
 
 use Fib\PriceProposal\Core\PriceProposal\Exception\PriceProposalException;
 use Fib\PriceProposal\Core\PriceProposal\PriceProposalService;
+use Fib\PriceProposal\Core\PriceProposal\PriceProposalStatus;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Controller\StorefrontController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -48,11 +49,17 @@ class PriceProposalController extends StorefrontController
                 return new JsonResponse([
                     'success' => true,
                     'proposal' => $this->buildProposalStatusResponseData($proposal->getToken(), $salesChannelContext),
-                    'message' => $this->trans('fibLiveAuction.flash.priceProposal.submitted'),
+                    'message' => $proposal->getStatus() === PriceProposalStatus::NEW
+                        ? $this->trans('fibLiveAuction.flash.priceProposal.submitted')
+                        : '',
                 ], Response::HTTP_CREATED);
             }
 
-            $this->addFlash(self::SUCCESS, $this->trans('fibLiveAuction.flash.priceProposal.submitted'));
+            if ($proposal->getStatus() === PriceProposalStatus::NEW) {
+                $this->addFlash(self::SUCCESS, $this->trans('fibLiveAuction.flash.priceProposal.submitted'));
+            } else {
+                $this->addFlash(self::DANGER, (string) $proposal->getDecisionMessage());
+            }
         } catch (PriceProposalException $exception) {
             $parameters = [];
 

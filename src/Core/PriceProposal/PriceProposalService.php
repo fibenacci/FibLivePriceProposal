@@ -3,6 +3,7 @@
 namespace Fib\PriceProposal\Core\PriceProposal;
 
 use Fib\PriceProposal\Core\Content\PriceProposal\PriceProposalEntity;
+use Fib\PriceProposal\Core\PriceProposal\Event\PriceProposalRejectedEvent;
 use Fib\PriceProposal\Core\PriceProposal\Event\PriceProposalSubmittedEvent;
 use Fib\PriceProposal\Core\PriceProposal\Exception\PriceProposalException;
 use Shopware\Core\Content\Product\ProductEntity;
@@ -14,12 +15,16 @@ use Shopware\Core\Framework\Event\EventData\MailRecipientStruct;
 use Shopware\Core\Framework\Notification\NotificationService;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PriceProposalService
 {
     private const PRODUCT_FLAG = 'fib_price_proposal_enabled';
+    private const PRODUCT_MINIMUM_PRICE = 'fib_price_proposal_minimum_price';
+    private const PRODUCT_AUTO_REJECT_BELOW_MINIMUM_ENABLED = 'fib_price_proposal_auto_reject_below_minimum_enabled';
+    private const CONFIG_PREFIX = 'FibPriceProposal.config.';
 
     public function __construct(
         private readonly EntityRepository $priceProposalRepository,
@@ -27,6 +32,7 @@ class PriceProposalService
         private readonly PriceProposalNumberGenerator $numberGenerator,
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly NotificationService $notificationService,
+        private readonly SystemConfigService $configService,
         private readonly TranslatorInterface $translator
     ) {
     }
@@ -58,9 +64,19 @@ class PriceProposalService
             throw PriceProposalException::productNotEligible($productId);
         }
 
+        $autoRejectBelowMinimumEnabled = $this->resolveAutoRejectBelowMinimumEnabled($product, $salesChannelContext);
+        $minimumPrice = $autoRejectBelowMinimumEnabled ? $this->resolveMinimumPrice($product, $salesChannelContext) : null;
+        $autoReject = $autoRejectBelowMinimumEnabled && $minimumPrice !== null && $normalizedAmount < $minimumPrice;
+
         $proposalId = Uuid::randomHex();
         $token = bin2hex(random_bytes(32));
         $proposalNumber = $this->numberGenerator->generateNext();
+        $decisionMessage = $autoReject
+            ? $this->translator->trans('fibLiveAuction.priceProposal.autoReject.minimumPrice', [
+                '%minimum%' => number_format($minimumPrice, 2, '.', ''),
+            ])
+            : null;
+        $decisionAt = $autoReject ? new \DateTimeImmutable() : null;
 
         $this->priceProposalRepository->create([[
             'id' => $proposalId,
@@ -71,15 +87,31 @@ class PriceProposalService
             'currencyId' => $salesChannelContext->getCurrencyId(),
             'email' => $normalizedEmail,
             'proposalNumber' => $proposalNumber,
-            'status' => PriceProposalStatus::NEW,
+            'status' => $autoReject ? PriceProposalStatus::REJECTED : PriceProposalStatus::NEW,
             'requestedPrice' => $this->formatAmount($normalizedAmount),
             'token' => $token,
             'message' => $message,
+            'decisionMessage' => $decisionMessage,
+            'decisionAt' => $decisionAt,
         ]], $salesChannelContext->getContext());
 
         $proposal = $this->getProposal($proposalId, $salesChannelContext->getContext());
         $payload = $this->buildFlowPayload($proposal);
         $recipients = new MailRecipientStruct([$proposal->getEmail() => $proposal->getEmail()]);
+
+        if ($autoReject) {
+            $event = new PriceProposalRejectedEvent(
+                $salesChannelContext->getContext(),
+                $salesChannelContext->getSalesChannelId(),
+                $proposal->getProductId(),
+                $recipients,
+                $payload
+            );
+            $this->eventDispatcher->dispatch($event, $event->getName());
+
+            return $proposal;
+        }
+
         $event = new PriceProposalSubmittedEvent(
             $salesChannelContext->getContext(),
             $salesChannelContext->getSalesChannelId(),
@@ -114,9 +146,49 @@ class PriceProposalService
         return (bool)($customFields[self::PRODUCT_FLAG] ?? false);
     }
 
+    private function resolveMinimumPrice(ProductEntity $product, SalesChannelContext $salesChannelContext): ?float
+    {
+        $customFields = $product->getCustomFields() ?? [];
+        return $this->normalizeOptionalAmount($customFields[self::PRODUCT_MINIMUM_PRICE] ?? null);
+    }
+
+    private function resolveAutoRejectBelowMinimumEnabled(
+        ProductEntity $product,
+        SalesChannelContext $salesChannelContext
+    ): bool {
+        $customFields = $product->getCustomFields() ?? [];
+
+        if (array_key_exists(self::PRODUCT_AUTO_REJECT_BELOW_MINIMUM_ENABLED, $customFields)) {
+            return (bool) $customFields[self::PRODUCT_AUTO_REJECT_BELOW_MINIMUM_ENABLED];
+        }
+
+        return (bool) $this->configService->get(
+            self::CONFIG_PREFIX . 'priceProposalAutoRejectBelowMinimumEnabled',
+            $salesChannelContext->getSalesChannelId()
+        );
+    }
+
     private function normalizeAmount(string $amount): float
     {
         $normalized = (float) str_replace(',', '.', $amount);
+
+        return round($normalized, 6);
+    }
+
+    private function normalizeOptionalAmount(mixed $value): ?float
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        if (!is_scalar($value)) {
+            return null;
+        }
+
+        $normalized = (float) str_replace(',', '.', (string) $value);
+        if ($normalized <= 0) {
+            return null;
+        }
 
         return round($normalized, 6);
     }

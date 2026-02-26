@@ -31,7 +31,7 @@ class PriceProposalDecisionService
 
     public function accept(
         string $proposalId,
-        string $finalPrice,
+        ?string $finalPrice,
         ?string $message,
         Context $context
     ): void {
